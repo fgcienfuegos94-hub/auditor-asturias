@@ -1,0 +1,39 @@
+name: Escaneo semanal de Asturias
+
+on:
+  schedule:
+    - cron: '0 3 * * 0' # Todos los domingos a las 03:00 UTC
+  workflow_dispatch:    # Te permite lanzarlo a mano con un botón en GitHub cuando quieras
+
+permissions:
+  contents: write
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias y Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium --with-deps
+
+      - name: Ejecutar escáner de los 78 concejos
+        run: |
+          python3 scan_asturias.py
+          cp ranking_asturias.json web-auditor/public/ranking_asturias.json
+
+      - name: Guardar nuevo ranking en GitHub
+        run: |
+          git config user.name "Auditor Municipal Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add ranking_asturias.json web-auditor/public/ranking_asturias.json
+          git diff --staged --quiet || git commit -m "Actualizar ranking semanal de Asturias"
+          git push

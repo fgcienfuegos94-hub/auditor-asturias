@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+web-auditor/node_modules/
+web-auditor/dist/
+.env
