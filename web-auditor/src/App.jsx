@@ -54,9 +54,11 @@ function BadgeDelta({ delta }) {
 
 function generarHallazgos(ayto) {
   const dom = ayto.dominio;
+  const domReal = ayto.dominio_real || dom;
   const fecha = ayto.fecha;
   const web = ayto.web || {};
   const dns = ayto.dns || {};
+  const domDns = dns.dominio_auditado || domReal;
   const ssl = ayto.ssl || {};
   const sede = ayto.sede || {};
   const ps = ayto.pagespeed || {};
@@ -71,19 +73,20 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'spf_ausente',
       panel: 'correo',
+      dominioMostrado: domDns,
       severidad: 'alta',
       titulo: 'El dominio no publica registro SPF',
       subtituloNorma: 'Esquema Nacional de Seguridad (ENS) · buena práctica antiphishing',
-      queEs: `El dominio ${dom} no indica en su DNS qué servidores tienen permiso para enviar correos electrónicos en su nombre.`,
+      queEs: `El dominio ${domDns} no indica en su DNS qué servidores tienen permiso para enviar correos electrónicos en su nombre.`,
       porQueImporta: 'Sin SPF, los servidores de correo de los ciudadanos (Gmail, Outlook) no pueden distinguir si un email enviado desde ese dominio sale del ayuntamiento o de un estafador.',
       laNorma: 'Recomendación del CCN-CERT y del Esquema Nacional de Seguridad (RD 311/2022) para la protección del correo electrónico institucional (RFC 7208).',
-      pruebaTitulo: `No se encontró ningún registro TXT con "v=spf1" en ${dom}`,
-      pruebaContexto: `Consulta DNS tipo TXT sobre ${dom}, realizada el ${fecha}.`,
-      capturaLiteral: `TXT ${dom} -> (sin registro v=spf1)`,
-      compruebaloTu: `Abre una terminal y ejecuta "dig +short TXT ${dom}" (en Windows: "nslookup -type=txt ${dom}"). Comprueba que no aparece ninguna línea empezando por "v=spf1".`,
+      pruebaTitulo: `No se encontró ningún registro TXT con "v=spf1" en ${domDns}`,
+      pruebaContexto: `Consulta DNS tipo TXT sobre ${domDns}, realizada el ${fecha}.`,
+      capturaLiteral: `TXT ${domDns} -> (sin registro v=spf1)`,
+      compruebaloTu: `Abre una terminal y ejecuta "dig +short TXT ${domDns}" (en Windows: "nslookup -type=txt ${domDns}"). Comprueba que no aparece ninguna línea empezando por "v=spf1".`,
       comoSeArregla: 'Publicar un registro TXT en la zona DNS con los servidores autorizados terminado en "-all" (por ejemplo: v=spf1 include:servidor.es -all).',
       asiQuedaBien: 'Los servidores receptores solo aceptarán correos salientes de las IPs o proveedores listados explícitamente.',
-      dondeSeToca: `En el panel de gestión DNS del dominio ${dom}.`,
+      dondeSeToca: `En el panel de gestión DNS del dominio ${domDns}.`,
       esfuerzoPrioridad: 'Prioridad alta · Esfuerzo bajo (unos minutos de configuración DNS, sin cambiar código web).',
       loQueNoDice: 'No prueba que se esté sufriendo phishing hoy ni inspecciona la existencia de firmas DKIM (que requieren conocer el selector privado).'
     });
@@ -94,27 +97,28 @@ function generarHallazgos(ayto) {
     lista.push({
       id: esAusente ? 'dmarc_ausente' : 'dmarc_pasivo',
       panel: 'correo',
+      dominioMostrado: domDns,
       severidad: esAusente ? 'alta' : 'media',
       titulo: esAusente
         ? 'El dominio no tiene registro DMARC'
         : 'DMARC está en modo pasivo (p=none) y no frena correos falsos',
       subtituloNorma: 'ENS / CCN-CERT · prevención de suplantación de identidad',
       queEs: esAusente
-        ? `No existe el subdominio técnico _dmarc.${dom} que indica qué hacer con los correos falsos.`
+        ? `No existe el subdominio técnico _dmarc.${domDns} que indica qué hacer con los correos falsos.`
         : `El dominio publica DMARC, pero con política "p=none", lo que significa que solo observa y no ordena rechazar ni enviar a spam los correos fraudulentos.`,
       porQueImporta: 'Sin una política DMARC activa (quarantine o reject), cualquiera puede enviar una multa o notificación falsa haciéndose pasar por el ayuntamiento y llegar a la bandeja de entrada del vecino.',
       laNorma: 'Estándar IETF RFC 7489 y guías de seguridad del correo del CCN-CERT (ENS).',
       pruebaTitulo: esAusente
-        ? `Sin registro TXT en _dmarc.${dom}`
-        : `Política p=none detectada en _dmarc.${dom}`,
-      pruebaContexto: `Consulta DNS tipo TXT sobre _dmarc.${dom}, realizada el ${fecha}.`,
-      capturaLiteral: dns.dmarc ? `_dmarc.${dom} -> ${dns.dmarc}` : `TXT _dmarc.${dom} -> NXDOMAIN / vacío`,
-      compruebaloTu: `Ejecuta en terminal "dig +short TXT _dmarc.${dom}" o introdúcelo en MXToolbox (DMARC Lookup).`,
+        ? `Sin registro TXT en _dmarc.${domDns}`
+        : `Política p=none detectada en _dmarc.${domDns}`,
+      pruebaContexto: `Consulta DNS tipo TXT sobre _dmarc.${domDns}, realizada el ${fecha}.`,
+      capturaLiteral: dns.dmarc ? `_dmarc.${domDns} -> ${dns.dmarc}` : `TXT _dmarc.${domDns} -> NXDOMAIN / vacío`,
+      compruebaloTu: `Ejecuta en terminal "dig +short TXT _dmarc.${domDns}" o introdúcelo en MXToolbox (DMARC Lookup).`,
       comoSeArregla: esAusente
         ? 'Crear un registro TXT en "_dmarc" con política progresiva hasta llegar a "v=DMARC1; p=quarantine;" o "p=reject;" añadiendo un correo "rua=" para recibir informes.'
         : 'Una vez revisados los informes "rua=" para confirmar que ningún envío legítimo falla, cambiar "p=none" por "p=quarantine" o "p=reject".',
       asiQuedaBien: 'Cualquier correo suplantado que falle SPF/DKIM irá directo a spam o será rechazado antes de llegar al ciudadano.',
-      dondeSeToca: `En la zona DNS de ${dom}.`,
+      dondeSeToca: `En la zona DNS de ${domDns}.`,
       esfuerzoPrioridad: 'Prioridad alta · Esfuerzo bajo-medio (requiere validar primero qué plataformas legítimas envían correos).',
       loQueNoDice: 'No evalúa si los filtros antispam internos del ayuntamiento bloquean correos entrantes; solo mide cómo protege a terceros de correos que suplanten su dominio.'
     });
@@ -124,19 +128,20 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'correo_ok',
       panel: 'correo',
+      dominioMostrado: domDns,
       severidad: 'ok',
       titulo: 'Correo protegido con SPF y DMARC activo',
       subtituloNorma: 'Cumple buenas prácticas RFC 7208 y RFC 7489',
-      queEs: `El dominio ${dom} declara sus servidores autorizados (SPF) y aplica una política DMARC estricta (${dns.politica_dmarc}).`,
+      queEs: `El dominio ${domDns} declara sus servidores autorizados (SPF) y aplica una política DMARC estricta (${dns.politica_dmarc}).`,
       porQueImporta: 'Reduce drásticamente la probabilidad de que un atacante suplante al ayuntamiento mediante correos fraudulentos.',
       laNorma: 'RFC 7208 (SPF), RFC 7489 (DMARC) y recomendaciones del CCN-CERT.',
-      pruebaTitulo: `SPF y DMARC (${dns.politica_dmarc}) activos en ${dom}`,
+      pruebaTitulo: `SPF y DMARC (${dns.politica_dmarc}) activos en ${domDns}`,
       pruebaContexto: `Lectura DNS del ${fecha}.`,
       capturaLiteral: `SPF:   ${dns.spf}\nDMARC: ${dns.dmarc}`,
-      compruebaloTu: `Ejecuta "dig +short TXT ${dom}" y "dig +short TXT _dmarc.${dom}".`,
+      compruebaloTu: `Ejecuta "dig +short TXT ${domDns}" y "dig +short TXT _dmarc.${domDns}".`,
       comoSeArregla: 'No requiere cambios urgentes; mantener revisados los informes periódicos (rua) al dar de alta nuevos proveedores de correo.',
       asiQuedaBien: 'Ya cumple con la configuración defensiva recomendada.',
-      dondeSeToca: `Zona DNS de ${dom}.`,
+      dondeSeToca: `Zona DNS de ${domDns}.`,
       esfuerzoPrioridad: 'Sin acción requerida.',
       loQueNoDice: 'No comprueba la longitud ni rotación de las claves DKIM internas ni la protección de otros subdominios no escaneados.'
     });
@@ -148,6 +153,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'trackers_previos',
       panel: 'privacidad',
+      dominioMostrado: domReal,
       severidad: 'alta',
       titulo: `Se cargan ${web.trackers.length} rastreador(es) de terceros sin aceptar cookies`,
       subtituloNorma: 'LSSI art. 22.2 y RGPD · exige consentimiento previo',
@@ -155,12 +161,12 @@ function generarHallazgos(ayto) {
       porQueImporta: 'Comunica la dirección IP y la visita del ciudadano a empresas privadas de publicidad o analítica sin haber pedido permiso antes.',
       laNorma: 'Artículo 22.2 de la Ley 34/2002 (LSSI-CE), RGPD y Guía sobre el uso de las cookies de la AEPD.',
       pruebaTitulo: `${web.trackers.length} peticiones a dominios de rastreo antes del consentimiento`,
-      pruebaContexto: `Navegador real (Chromium/Playwright) sin interacción sobre ${web.url_final || dom}, leído el ${fecha}.`,
+      pruebaContexto: `Navegador real (Chromium/Playwright) sin interacción sobre ${web.url_final || domReal}, leído el ${fecha}.`,
       capturaLiteral: web.trackers.map((t) => `[${t.empresa}] ${t.nombre} -> ${t.url}`).join('\n'),
-      compruebaloTu: `Abre ${dom} en modo incógnito, pulsa F12, ve a la pestaña Red (Network), recarga sin tocar el aviso de cookies y filtra por "google", "facebook" o "analytics".`,
+      compruebaloTu: `Abre ${domReal} en modo incógnito, pulsa F12, ve a la pestaña Red (Network), recarga sin tocar el aviso de cookies y filtra por "google", "facebook" o "analytics".`,
       comoSeArregla: 'Condicionar la inyección de esos scripts al gestor de consentimiento (CMP) para que no se disparen hasta que el usuario acepte, o sustituirlos por analítica alojada en servidores propios sin cookies (ej. Matomo configurado sin cookies).',
       asiQuedaBien: 'En la primera carga limpia solo se realizan peticiones al propio dominio del ayuntamiento y recursos estrictamente técnicos.',
-      dondeSeToca: `En la plantilla HTML / gestor de etiquetas (Tag Manager) del portal ${dom}.`,
+      dondeSeToca: `En la plantilla HTML / gestor de etiquetas (Tag Manager) del portal ${domReal}.`,
       esfuerzoPrioridad: 'Prioridad alta (riesgo legal ante la AEPD) · Esfuerzo bajo-medio.',
       loQueNoDice: 'Solo analiza la portada sin interactuar; no comprueba si el botón "Rechazar" funciona correctamente tras pulsarlo.'
     });
@@ -172,6 +178,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'cookie_sesion_sin_samesite',
       panel: 'privacidad',
+      dominioMostrado: domReal,
       severidad: 'baja',
       titulo: 'Una cookie de sesión se pone sin el atributo SameSite',
       subtituloNorma: 'Buena práctica de seguridad (RFC 6265bis)',
@@ -179,12 +186,12 @@ function generarHallazgos(ayto) {
       porQueImporta: 'Afecta a la seguridad frente a ataques CSRF (peticiones falsificadas entre sitios). Con el atributo SameSite explícito el navegador retiene la cookie.',
       laNorma: 'Ninguna norma legal española la exige explícitamente: es una buena práctica de seguridad según el estándar IETF de cookies (RFC 6265bis).',
       pruebaTitulo: `La cookie ${ejemplo.nombre} se sirve sin el atributo SameSite`,
-      pruebaContexto: `Cabecera HTTP set-cookie recibida desde ${dom}, leída el ${fecha}.`,
+      pruebaContexto: `Cabecera HTTP set-cookie recibida desde ${domReal}, leída el ${fecha}.`,
       capturaLiteral: sesionSinSameSite.map((c) => `Set-Cookie: ${c.nombre}=▒▒▒; ${c.atributos_raw}`).join('\n'),
       compruebaloTu: `Abre la portada con F12, pestaña Red (Network), pulsa en la petición principal y mira la cabecera de respuesta "set-cookie" para ${ejemplo.nombre}: verás que no aparece "SameSite=".`,
       comoSeArregla: 'Añadir "SameSite=Lax" (o "SameSite=Strict" si no hay redirecciones desde pasarelas externas) en la configuración de sesiones del servidor o la aplicación.',
       asiQuedaBien: `Set-Cookie: ${ejemplo.nombre}=▒▒▒; Path=/; Secure; HttpOnly; SameSite=Lax`,
-      dondeSeToca: `En el servidor de aplicaciones (Tomcat, PHP, IIS, Liferay...) que sirve ${dom}.`,
+      dondeSeToca: `En el servidor de aplicaciones (Tomcat, PHP, IIS, Liferay...) que sirve ${domReal}.`,
       esfuerzoPrioridad: 'Prioridad baja · Esfuerzo bajo (una línea de configuración).',
       loQueNoDice: 'Que sea una cookie de sesión se deduce por su nombre técnico; los navegadores modernos suelen aplicar Lax por defecto si falta, pero los antiguos no.'
     });
@@ -197,6 +204,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'cookie_sesion_sin_flags',
       panel: 'privacidad',
+      dominioMostrado: domReal,
       severidad: 'media',
       titulo: `Cookie de sesión sin atributo(s) ${faltan}`,
       subtituloNorma: 'OWASP · buena práctica de seguridad de sesiones',
@@ -209,7 +217,7 @@ function generarHallazgos(ayto) {
       compruebaloTu: `F12 -> Red (Network) -> selecciona la petición de portada -> cabeceras de respuesta "set-cookie".`,
       comoSeArregla: `Activar las banderas ${faltan} en la configuración de cookies del servidor web o framework.`,
       asiQuedaBien: `La cookie de sesión solo viaja cifrada (Secure) y es invisible para JavaScript (HttpOnly).`,
-      dondeSeToca: `Configuración de sesión de ${dom}.`,
+      dondeSeToca: `Configuración de sesión de ${domReal}.`,
       esfuerzoPrioridad: 'Prioridad media · Esfuerzo bajo.',
       loQueNoDice: 'Solo observa las cookies creadas al entrar en la portada; una zona privada tras iniciar sesión podría usar otra configuración.'
     });
@@ -219,6 +227,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'privacidad_ok',
       panel: 'privacidad',
+      dominioMostrado: domReal,
       severidad: 'ok',
       titulo: 'Sin rastreadores externos ni cookies de sesión mal configuradas',
       subtituloNorma: 'Alineado con LSSI art. 22.2 y buenas prácticas',
@@ -230,7 +239,7 @@ function generarHallazgos(ayto) {
       capturaLiteral: (web.cookies_previas || []).length
         ? web.cookies_previas.map((c) => `${c.nombre} (${c.gestor} · ${c.tipo})`).join('\n')
         : 'Ninguna cookie ni petición a rastreadores conocidos.',
-      compruebaloTu: `Abre ${dom} en incógnito con F12 -> Aplicación -> Cookies.`,
+      compruebaloTu: `Abre ${domReal} en incógnito con F12 -> Aplicación -> Cookies.`,
       comoSeArregla: 'Mantener este criterio al incorporar nuevos widgets, mapas o vídeos embebidos.',
       asiQuedaBien: 'Ya presenta una carga inicial limpia.',
       dondeSeToca: 'No requiere intervención.',
@@ -301,6 +310,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: h.id,
       panel: 'cabeceras',
+      dominioMostrado: domReal,
       severidad: h.severidad,
       titulo: h.titulo,
       subtituloNorma: h.subtituloNorma,
@@ -308,12 +318,12 @@ function generarHallazgos(ayto) {
       porQueImporta: h.porQueImporta,
       laNorma: h.laNorma,
       pruebaTitulo: `Cabecera "${h.rawKey}" ausente en la respuesta principal`,
-      pruebaContexto: `Respuesta HTTP de ${web.url_final || dom}, leída el ${fecha}.`,
+      pruebaContexto: `Respuesta HTTP de ${web.url_final || domReal}, leída el ${fecha}.`,
       capturaLiteral: `Buscado: ${h.rawKey} -> AUSENTE\n\nCabeceras de seguridad sí recibidas:\n${presentesTxt}`,
-      compruebaloTu: `Ejecuta "curl -sI https://${dom} | grep -i ${h.rawKey}" o abre F12 -> Red -> selecciona el documento principal -> Cabeceras de respuesta.`,
+      compruebaloTu: `Ejecuta "curl -sI https://${domReal} | grep -i ${h.rawKey}" o abre F12 -> Red -> selecciona el documento principal -> Cabeceras de respuesta.`,
       comoSeArregla: h.comoSeArregla,
       asiQuedaBien: h.asiQuedaBien,
-      dondeSeToca: `Servidor web (Apache/Nginx/IIS), proxy inverso o WAF de ${dom}.`,
+      dondeSeToca: `Servidor web (Apache/Nginx/IIS), proxy inverso o WAF de ${domReal}.`,
       esfuerzoPrioridad: `Prioridad ${h.severidad} · Esfuerzo bajo (configuración de servidor, salvo CSP que requiere pruebas).`,
       loQueNoDice: 'Solo revisa la respuesta de la portada; subdominios o aplicaciones internas podrían enviar cabeceras distintas.'
     });
@@ -323,6 +333,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'cabeceras_ok',
       panel: 'cabeceras',
+      dominioMostrado: domReal,
       severidad: 'ok',
       titulo: 'Las 4 cabeceras defensivas principales están presentes',
       subtituloNorma: 'OWASP Secure Headers · buena práctica cumplida',
@@ -332,7 +343,7 @@ function generarHallazgos(ayto) {
       pruebaTitulo: '4 de 4 cabeceras verificadas en la respuesta HTTP',
       pruebaContexto: `Captura del ${fecha}.`,
       capturaLiteral: Object.entries(cabRaw).map(([k, v]) => `${k}: ${v}`).join('\n') || 'HSTS, CSP, X-Frame-Options y X-Content-Type-Options presentes.',
-      compruebaloTu: `Ejecuta "curl -sI https://${dom}" y revisa las cabeceras de respuesta.`,
+      compruebaloTu: `Ejecuta "curl -sI https://${domReal}" y revisa las cabeceras de respuesta.`,
       comoSeArregla: 'No requiere cambios urgentes; conviene revisar periódicamente que la CSP no contenga "unsafe-inline" innecesarios.',
       asiQuedaBien: 'Todas las cabeceras básicas ya están activas.',
       dondeSeToca: 'No requiere intervención.',
@@ -346,20 +357,20 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'sede_no_estandar',
       panel: 'sede',
-      dominioMostrado: sede.dominio || `sede.${dom}`,
+      dominioMostrado: sede.dominio || `sede.${domReal}`,
       severidad: 'baja',
       titulo: `No se pudo localizar automáticamente la Sede Electrónica`,
       subtituloNorma: 'Informativo · no se halló enlace claro en portada ni patrón estándar',
-      queEs: `Ni el rastreo de enlaces de la portada ni los patrones habituales (sede.${dom}, *.sedelectronica.es) devolvieron una sede activa.`,
+      queEs: `Ni el rastreo de enlaces de la portada ni los patrones habituales (sede.${domReal}, *.sedelectronica.es) devolvieron una sede activa.`,
       porQueImporta: 'Dificulta que el ciudadano encuentre el registro electrónico oficial de forma directa y verificable.',
       laNorma: 'Ley 40/2015 (LRJSP) sobre identificación y acceso seguro a las sedes electrónicas.',
-      pruebaTitulo: `Sin enlace de sede detectado en ${dom} ni respuesta en sede.${dom}`,
+      pruebaTitulo: `Sin enlace de sede detectado en ${domReal} ni respuesta en sede.${domReal}`,
       pruebaContexto: `Rastreo de portada y prueba TLS puerto 443 realizada el ${fecha}.`,
-      capturaLiteral: `Portada: sin enlace etiquetado como Sede Electrónica\nTLS sede.${dom}:443 -> Sin respuesta`,
-      compruebaloTu: `Entra en https://${dom} y busca manualmente el enlace a la Sede Electrónica o Carpeta Ciudadana.`,
+      capturaLiteral: `Portada: sin enlace etiquetado como Sede Electrónica\nTLS sede.${domReal}:443 -> Sin respuesta`,
+      compruebaloTu: `Entra en https://${domReal} y busca manualmente el enlace a la Sede Electrónica o Carpeta Ciudadana.`,
       comoSeArregla: 'Publicar un enlace claro en portada con el texto "Sede Electrónica" y, a ser posible, bajo un subdominio oficial del ayuntamiento.',
       asiQuedaBien: 'Cualquier ciudadano y auditor localiza la sede oficial en un clic desde la portada.',
-      dondeSeToca: `Portada web y DNS de ${dom}.`,
+      dondeSeToca: `Portada web y DNS de ${domReal}.`,
       esfuerzoPrioridad: 'Prioridad baja · Esfuerzo bajo.',
       loQueNoDice: 'No significa que el ayuntamiento carezca de sede electrónica; puede estar enlazada mediante una imagen sin texto alternativo o bajo una ruta interna.'
     });
@@ -547,6 +558,7 @@ function generarHallazgos(ayto) {
       lista.push({
         id: 'accesibilidad_baja',
         panel: 'pagespeed',
+        dominioMostrado: domReal,
         severidad: ps.accesibilidad < 65 ? 'alta' : 'media',
         titulo: `Accesibilidad móvil mejorable (${ps.accesibilidad}/100 en Lighthouse)`,
         subtituloNorma: 'Real Decreto 1112/2018 · obligatorio para webs públicas',
@@ -555,11 +567,11 @@ function generarHallazgos(ayto) {
         laNorma: 'Real Decreto 1112/2018 sobre accesibilidad de los sitios web y aplicaciones para dispositivos móviles del sector público (norma UNE-EN 301 549).',
         pruebaTitulo: `Puntuación Lighthouse Móvil: Accesibilidad ${ps.accesibilidad}/100 · Rendimiento ${ps.rendimiento}/100`,
         pruebaContexto: `Consulta a Google PageSpeed Insights API v5 (estrategia móvil) el ${fecha}.`,
-        capturaLiteral: `Lighthouse Mobile (${dom})\n- Accessibility: ${ps.accesibilidad}/100\n- Performance:   ${ps.rendimiento}/100`,
-        compruebaloTu: `Entra en pagespeed.web.dev, introduce https://${dom} y revisa el desglose de "Accesibilidad" en la pestaña Móvil.`,
+        capturaLiteral: `Lighthouse Mobile (${domReal})\n- Accessibility: ${ps.accesibilidad}/100\n- Performance:   ${ps.rendimiento}/100`,
+        compruebaloTu: `Entra en pagespeed.web.dev, introduce https://${domReal} y revisa el desglose de "Accesibilidad" en la pestaña Móvil.`,
         comoSeArregla: 'Corregir contrastes de color (ratio mínimo 4.5:1), añadir atributos alt descriptivos en imágenes, etiquetas en formularios y orden lógico de encabezados.',
         asiQuedaBien: 'Una nota igual o superior a 90/100 en Lighthouse móvil facilita el uso a toda la población.',
-        dondeSeToca: `Tema visual (HTML/CSS) y gestor de contenidos de ${dom}.`,
+        dondeSeToca: `Tema visual (HTML/CSS) y gestor de contenidos de ${domReal}.`,
         esfuerzoPrioridad: 'Prioridad alta (obligación legal) · Esfuerzo medio.',
         loQueNoDice: 'Las herramientas automáticas como Lighthouse solo detectan alrededor del 30-40 % de los problemas de accesibilidad; una certificación completa requiere revisión manual.'
       });
@@ -567,6 +579,7 @@ function generarHallazgos(ayto) {
       lista.push({
         id: 'accesibilidad_ok',
         panel: 'pagespeed',
+        dominioMostrado: domReal,
         severidad: 'ok',
         titulo: `Buena nota automática de accesibilidad (${ps.accesibilidad}/100)`,
         subtituloNorma: 'RD 1112/2018 · controles automáticos superados',
@@ -576,10 +589,10 @@ function generarHallazgos(ayto) {
         pruebaTitulo: `Accesibilidad ${ps.accesibilidad}/100 · Rendimiento ${ps.rendimiento}/100`,
         pruebaContexto: `API Google PageSpeed Insights (móvil) el ${fecha}.`,
         capturaLiteral: `Accessibility: ${ps.accesibilidad}/100\nPerformance:   ${ps.rendimiento}/100`,
-        compruebaloTu: `Comprueba https://${dom} en pagespeed.web.dev.`,
+        compruebaloTu: `Comprueba https://${domReal} en pagespeed.web.dev.`,
         comoSeArregla: ps.rendimiento < 50 ? 'Aunque la accesibilidad es buena, conviene optimizar el peso de imágenes para mejorar la velocidad móvil.' : 'Mantener las buenas prácticas al subir nuevos contenidos y PDFs.',
         asiQuedaBien: 'Portal usable y rápido en teléfonos móviles.',
-        dondeSeToca: `Gestor de contenidos de ${dom}.`,
+        dondeSeToca: `Gestor de contenidos de ${domReal}.`,
         esfuerzoPrioridad: 'Mantenimiento continuo.',
         loQueNoDice: 'No evalúa si los PDFs adjuntos (bandos, subvenciones) son accesibles ni realiza pruebas manuales con lector de pantalla.'
       });
@@ -587,29 +600,55 @@ function generarHallazgos(ayto) {
   }
 
   // ================= 6. SSL Y LIBRERÍAS FRONTEND =================
-  if (!ssl.valido || ssl.dias_restantes <= 30) {
+  if (ssl.redireccion_sin_certificado) {
+    const domEnt = ssl.dominio_entrada || dom;
+    const hostFin = ssl.host_final || domReal;
+    lista.push({
+      id: 'ssl_redireccion_sin_certificado',
+      panel: 'codigo_ssl',
+      dominioMostrado: `${domEnt} → ${hostFin}`,
+      severidad: 'media',
+      titulo: `La dirección ${domEnt} redirige sin certificado válido hacia la web real (${hostFin})`,
+      subtituloNorma: 'ENS · certificado incompleto en redirección (Hostname mismatch)',
+      queEs: `La web real del ayuntamiento (${hostFin}) sí tiene un certificado HTTPS válido (${ssl.dias_restantes} días), pero la dirección de entrada o dominio antiguo (${domEnt}) redirige sin un certificado que cubra su nombre.`,
+      porQueImporta: 'Quien entre desde un enlace antiguo, un buscador o teclee la dirección sin "www." se encuentra una pantalla roja de advertencia ("La conexión no es privada") antes de llegar a la web oficial, generando desconfianza y bloqueando el acceso a muchos vecinos.',
+      laNorma: 'Esquema Nacional de Seguridad (protección de comunicaciones) y buenas prácticas de gestión de dominios TLS (RFC 2818 / RFC 9110).',
+      pruebaTitulo: `Fallo TLS en ${domEnt}:443 · Certificado sí válido en destino ${hostFin}`,
+      pruebaContexto: `Doble comprobación TLS (entrada y destino tras redirección) realizada el ${fecha}.`,
+      capturaLiteral: `1) Dirección de entrada (${domEnt}:443):\n   ${ssl.error_entrada || 'Hostname mismatch / certificado no válido para este nombre'}\n\n2) Web real tras redirección (${hostFin}:443):\n   Válido · Emisor: ${ssl.emisor || 'CA'} · Caduca: ${ssl.caduca || 'N/D'} (${ssl.dias_restantes} días)`,
+      compruebaloTu: `Abre https://${domEnt} en el navegador: verás el aviso de certificado no confiable, y si avanzas igualmente comprobarás que te redirige a https://${hostFin} ya con candado válido.`,
+      comoSeArregla: `Incluir ambos nombres (${domEnt} y ${hostFin}) dentro del mismo certificado SSL mediante SAN (Subject Alternative Name / multidominio), o emitir un certificado gratuito (Let's Encrypt) dedicado a la redirección 301.`,
+      asiQuedaBien: `Tanto https://${domEnt} como https://${hostFin} cargan con candado válido y redirigen sin pantallas de advertencia.`,
+      dondeSeToca: `Servidor web o proxy inverso encargado de la redirección de ${domEnt}.`,
+      esfuerzoPrioridad: 'Prioridad media · Esfuerzo bajo (renovar el certificado incluyendo el dominio antiguo o la versión sin www.).',
+      loQueNoDice: 'El resto de apartados de esta auditoría (cabeceras, cookies, sede y accesibilidad) se han evaluado sobre la web real actual tras la redirección.'
+    });
+  }
+
+  if (!ssl.valido || (ssl.dias_restantes != null && ssl.dias_restantes <= 30)) {
     lista.push({
       id: !ssl.valido ? 'ssl_invalido' : 'ssl_caduca_pronto',
       panel: 'codigo_ssl',
+      dominioMostrado: ssl.host_final || domReal,
       severidad: !ssl.valido ? 'alta' : 'media',
       titulo: !ssl.valido
         ? 'El certificado HTTPS principal falla o no es válido'
         : `El certificado HTTPS principal caduca en ${ssl.dias_restantes} días`,
       subtituloNorma: 'ENS · cifrado en tránsito obligatorio',
       queEs: !ssl.valido
-        ? `No se pudo establecer una conexión HTTPS válida con ${dom}.`
-        : `El certificado SSL actual vence muy pronto (${ssl.caduca || ssl.dias_restantes + ' días'}).`,
+        ? `No se pudo establecer una conexión HTTPS válida con ${domReal}.`
+        : `El certificado SSL actual de ${ssl.host_final || domReal} vence muy pronto (${ssl.caduca || ssl.dias_restantes + ' días'}).`,
       porQueImporta: 'Un certificado caducado o inválido muestra una pantalla roja de peligro al vecino y bloquea el acceso a la web.',
       laNorma: 'Esquema Nacional de Seguridad (protección de las comunicaciones).',
       pruebaTitulo: !ssl.valido ? `Error TLS en ${dom}:443` : `Caducidad próxima: ${ssl.dias_restantes} días`,
       pruebaContexto: `Handshake TLS directo al puerto 443 el ${fecha}.`,
       capturaLiteral: ssl.valido
-        ? `Emisor: ${ssl.emisor}\nCaduca: ${ssl.caduca} (${ssl.dias_restantes} días)`
+        ? `Host: ${ssl.host_final || domReal}\nEmisor: ${ssl.emisor}\nCaduca: ${ssl.caduca} (${ssl.dias_restantes} días)`
         : `Error TLS: ${ssl.error || 'No responde o certificado no confiable'}`,
-      compruebaloTu: `Abre https://${dom} y pulsa el candado junto a la dirección web.`,
+      compruebaloTu: `Abre https://${ssl.host_final || domReal} y pulsa el candado junto a la dirección web.`,
       comoSeArregla: 'Instalar un certificado válido y automatizar su renovación (por ejemplo con ACME / Let\'s Encrypt o alertas internas de vencimiento).',
       asiQuedaBien: 'Conexión cifrada ininterrumpida y renovación automática.',
-      dondeSeToca: `Servidor web o balanceador de ${dom}.`,
+      dondeSeToca: `Servidor web o balanceador de ${ssl.host_final || domReal}.`,
       esfuerzoPrioridad: 'Prioridad alta · Esfuerzo bajo.',
       loQueNoDice: 'No analiza el listado completo de cifrados TLS débiles (como TLS 1.0/1.1), para lo cual sirve SSL Labs.'
     });
@@ -620,6 +659,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: `libreria_obsoleta_${lib.nombre.toLowerCase()}`,
       panel: 'codigo_ssl',
+      dominioMostrado: domReal,
       severidad: lib.estado === 'critico' ? 'alta' : 'media',
       titulo: `Usa ${lib.nombre} v${lib.version} (versión obsoleta o sin soporte)`,
       subtituloNorma: 'ENS · gestión de vulnerabilidades en software público',
@@ -627,12 +667,12 @@ function generarHallazgos(ayto) {
       porQueImporta: lib.detalle,
       laNorma: 'Esquema Nacional de Seguridad (mantenimiento y actualización de software) y avisos CVE públicos.',
       pruebaTitulo: `Script detectado en el DOM: ${lib.nombre} v${lib.version}`,
-      pruebaContexto: `Etiqueta <script src="..."> extraída del HTML renderizado de ${dom} el ${fecha}.`,
+      pruebaContexto: `Etiqueta <script src="..."> extraída del HTML renderizado de ${domReal} el ${fecha}.`,
       capturaLiteral: `<script src="${lib.src}"></script>`,
-      compruebaloTu: `Abre ${dom}, pulsa Ctrl+U (Ver código fuente) o F12 -> Elementos y busca "${lib.nombre.toLowerCase()}".`,
+      compruebaloTu: `Abre ${domReal}, pulsa Ctrl+U (Ver código fuente) o F12 -> Elementos y busca "${lib.nombre.toLowerCase()}".`,
       comoSeArregla: `Actualizar ${lib.nombre} a su rama estable actual (jQuery 3.7+ o Bootstrap 5.3+) y probar que los menús y formularios siguen funcionando.`,
       asiQuedaBien: 'Todas las dependencias servidas al navegador cuentan con parches de seguridad vigentes.',
-      dondeSeToca: `Plantilla frontend o gestor de contenidos (WordPress, Liferay, Drupal...) de ${dom}.`,
+      dondeSeToca: `Plantilla frontend o gestor de contenidos (WordPress, Liferay, Drupal...) de ${domReal}.`,
       esfuerzoPrioridad: 'Prioridad media-alta · Esfuerzo medio (requiere probar compatibilidad visual).',
       loQueNoDice: 'Detectar una librería antigua demuestra falta de mantenimiento, pero no prueba por sí solo que la web sea explotable hoy (depende de cómo la use el código).'
     });
@@ -642,6 +682,7 @@ function generarHallazgos(ayto) {
     lista.push({
       id: 'codigo_ssl_ok',
       panel: 'codigo_ssl',
+      dominioMostrado: domReal,
       severidad: 'ok',
       titulo: `Certificado HTTPS vigente (${ssl.dias_restantes} días) y sin librerías vulnerables detectadas`,
       subtituloNorma: 'Correcto según las comprobaciones aplicadas',
@@ -651,7 +692,7 @@ function generarHallazgos(ayto) {
       pruebaTitulo: `SSL válido (${ssl.dias_restantes} días) · ${(web.librerias || []).length} librerías revisadas`,
       pruebaContexto: `Comprobación TLS + DOM del ${fecha}.`,
       capturaLiteral: `SSL Emisor: ${ssl.emisor || 'N/D'} (quedan ${ssl.dias_restantes} días)\nLibrerías: ${(web.librerias || []).map((l) => `${l.nombre} v${l.version} [${l.estado}]`).join(', ') || 'Ninguna jQuery/Bootstrap expuesta'}`,
-      compruebaloTu: `Pulsa el candado en https://${dom} y revisa los scripts en F12 -> Fuentes.`,
+      compruebaloTu: `Pulsa el candado en https://${domReal} y revisa los scripts en F12 -> Fuentes.`,
       comoSeArregla: 'Mantener las actualizaciones periódicas del gestor de contenidos y certificados.',
       asiQuedaBien: 'Ya está en buen estado.',
       dondeSeToca: 'No requiere intervención.',
@@ -975,12 +1016,16 @@ export default function App() {
   const filtrados = datos.filter(
     (d) =>
       d.municipio.toLowerCase().includes(busqueda.toLowerCase()) ||
-      d.dominio.toLowerCase().includes(busqueda.toLowerCase())
+      d.dominio.toLowerCase().includes(busqueda.toLowerCase()) ||
+      (d.dominio_real || '').toLowerCase().includes(busqueda.toLowerCase())
   );
 
   const descargarPDF = (ayto) => {
     const doc = new jsPDF();
     const hallazgos = generarHallazgos(ayto).filter((h) => h.severidad !== 'ok');
+    const domMostrar = ayto.dominio_real && ayto.dominio_real !== ayto.dominio
+      ? `${ayto.dominio_real} (vía ${ayto.dominio})`
+      : ayto.dominio;
     let y = 18;
 
     const nuevaLinea = (texto, tam = 9, negrita = false, x = 15, saltoExtra = 2) => {
@@ -996,7 +1041,7 @@ export default function App() {
     };
 
     nuevaLinea('INFORME TÉCNICO DE AUDITORÍA WEB PÚBLICA (OSINT)', 13, true, 15, 3);
-    nuevaLinea(`Organismo: Ayuntamiento de ${ayto.municipio} (${ayto.dominio})`, 10, false, 15, 1.5);
+    nuevaLinea(`Organismo: Ayuntamiento de ${ayto.municipio} (${domMostrar})`, 10, false, 15, 1.5);
     if (ayto.sede?.detectada) {
       nuevaLinea(`Sede Electrónica: ${ayto.sede.dominio} (${ayto.sede.plataforma || 'Sede oficial'})`, 10, false, 15, 1.5);
     }
@@ -1011,7 +1056,7 @@ export default function App() {
       '• Cabeceras defensivas HTTP del portal (HSTS, CSP, X-Frame-Options y X-Content-Type-Options).',
       '• Sede Electrónica (localización, cifrado SSL, cabeceras HTTP y privacidad en el portal de trámites).',
       '• Accesibilidad y rendimiento móvil mediante auditoría automática Google Lighthouse.',
-      '• Vigencia del certificado HTTPS principal y detección de librerías frontend obsoletas.'
+      '• Vigencia del certificado HTTPS (entrada y destino tras redirección) y librerías frontend obsoletas.'
     ].forEach((item) => nuevaLinea(item, 9, false, 18, 1.5));
     y += 3;
 
@@ -1021,7 +1066,7 @@ export default function App() {
     } else {
       hallazgos.forEach((h, i) => {
         nuevaLinea(`${i + 1}. [Gravedad ${h.severidad.toUpperCase()}] ${h.titulo}`, 9.5, true, 18, 1);
-        nuevaLinea(`Evidencia (${h.dominioMostrado || ayto.dominio}): ${h.pruebaTitulo}.`, 8.8, false, 22, 3);
+        nuevaLinea(`Evidencia (${h.dominioMostrado || ayto.dominio_real || ayto.dominio}): ${h.pruebaTitulo}.`, 8.8, false, 22, 3);
       });
       y += 2;
 
@@ -1061,10 +1106,8 @@ export default function App() {
 
         {!seleccionado ? (
           <div className="space-y-6">
-            {/* MAPA INTERACTIVO ARRIBA */}
             <MapaAsturias geojson={geojson} datos={datos} onSeleccionar={setSeleccionado} />
 
-            {/* PESTAÑAS + BUSCADOR COMPACTO */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex bg-slate-900 border border-slate-800 rounded-xl p-1">
                 <button
@@ -1099,7 +1142,6 @@ export default function App() {
               )}
             </div>
 
-            {/* CONTENIDO DE PESTAÑA */}
             {pestana === 'ranking' ? (
               <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
                 <table className="w-full text-left text-sm">
@@ -1124,7 +1166,7 @@ export default function App() {
                         <td className="p-4 font-medium text-slate-500">{idx + 1}</td>
                         <td className="p-4">
                           <div className="font-semibold text-white">{ayto.municipio}</div>
-                          <div className="text-xs text-slate-400">{ayto.dominio}</div>
+                          <div className="text-xs text-slate-400">{ayto.dominio_real || ayto.dominio}</div>
                         </td>
                         <td className="p-4">
                           <div className="flex items-center gap-2">
@@ -1167,7 +1209,7 @@ export default function App() {
                               {ev.fecha}
                             </span>
                             <span className="font-semibold text-white">{ev.municipio}</span>
-                            <span className="text-xs text-slate-500">{ev.dominio}</span>
+                            <span className="text-xs text-slate-500">{aytoRel?.dominio_real || ev.dominio}</span>
                           </div>
                           <div className="flex items-center gap-2 text-sm">
                             <span className="text-slate-400">{ev.score_anterior} →</span>
@@ -1224,6 +1266,9 @@ function DetalleForense({ ayto, registroHistorico, onPDF }) {
   const hallazgos = useMemo(() => generarHallazgos(ayto), [ayto]);
 
   const porPanel = (clave) => hallazgos.filter((h) => h.panel === clave);
+
+  const urlWebReal = ayto.url_real || (ayto.web?.url_final?.startsWith('http') ? ayto.web.url_final : `https://${ayto.dominio}`);
+  const domReal = ayto.dominio_real || ayto.dominio;
 
   const estadoCodSSL = !ayto.ssl.valido || (ayto.web.librerias || []).some((l) => l.estado === 'critico')
     ? 'critico'
@@ -1282,7 +1327,9 @@ function DetalleForense({ ayto, registroHistorico, onPDF }) {
       titulo: '6. Certificado HTTPS y Librerías Frontend',
       icono: Lock,
       estado: estadoCodSSL,
-      resumen: `SSL: ${ayto.ssl.valido ? `${ayto.ssl.dias_restantes} días` : 'Error'} · Librerías detectadas: ${ayto.web.librerias?.length || 0}`
+      resumen: ayto.ssl.redireccion_sin_certificado
+        ? `SSL: Web real válida (${ayto.ssl.dias_restantes} días) · Redirección sin certificado · Librerías: ${ayto.web.librerias?.length || 0}`
+        : `SSL: ${ayto.ssl.valido ? `${ayto.ssl.dias_restantes} días` : 'Error'} · Librerías detectadas: ${ayto.web.librerias?.length || 0}`
     }
   ];
 
@@ -1291,7 +1338,21 @@ function DetalleForense({ ayto, registroHistorico, onPDF }) {
       <div className="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-6 rounded-2xl">
         <div>
           <h2 className="text-2xl font-bold">{ayto.municipio}</h2>
-          <p className="text-slate-400 text-sm">{ayto.dominio} · Captura del {ayto.fecha}</p>
+          <div className="flex flex-wrap items-center gap-2 text-sm text-slate-400 mt-1">
+            <a
+              href={urlWebReal}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 hover:underline font-medium"
+            >
+              {domReal}
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+            {domReal !== ayto.dominio && (
+              <span className="text-xs text-slate-500">(vía {ayto.dominio})</span>
+            )}
+            <span>· Captura del {ayto.fecha}</span>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <div className="text-right">
@@ -1316,7 +1377,6 @@ function DetalleForense({ ayto, registroHistorico, onPDF }) {
         </div>
       </div>
 
-      {/* EVOLUCIÓN INDIVIDUAL DEL CONCEJO */}
       <EvolucionConcejo registro={registroHistorico} ayto={ayto} />
 
       <div className="space-y-5">
@@ -1366,7 +1426,7 @@ function DetalleForense({ ayto, registroHistorico, onPDF }) {
                     <FichaForense
                       key={h.id}
                       hallazgo={h}
-                      dominio={h.dominioMostrado || ayto.dominio}
+                      dominio={h.dominioMostrado || domReal}
                       forzarAbierto={abrirTodos}
                     />
                   ))
