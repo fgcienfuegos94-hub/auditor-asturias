@@ -26,6 +26,8 @@ jobs:
           playwright install chromium --with-deps
 
       - name: Ejecutar escáner de los 78 concejos
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
         run: |
           python3 scan_asturias.py
           cp ranking_asturias.json web-auditor/public/ranking_asturias.json
