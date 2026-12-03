@@ -1,3 +1,4 @@
+import os
 import json
 import re
 import ssl
@@ -11,7 +12,7 @@ import dns.resolver
 from playwright.sync_api import sync_playwright
 
 # Opcional: pega aquí tu API Key gratuita de Google PageSpeed Insights
-PAGESPEED_API_KEY = ""
+PAGESPEED_API_KEY = os.getenv("PAGESPEED_API_KEY", "")
 USAR_PAGESPEED = True
 
 CONCEJOS = [
