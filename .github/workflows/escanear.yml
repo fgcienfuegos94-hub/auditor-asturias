@@ -2,8 +2,8 @@ name: Escaneo semanal de Asturias
 
 on:
   schedule:
-    - cron: '0 3 * * 0' # Todos los domingos a las 03:00 UTC
-  workflow_dispatch:    # Te permite lanzarlo a mano con un botón en GitHub cuando quieras
+    - cron: '0 3 * * 0'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -31,11 +31,12 @@ jobs:
         run: |
           python3 scan_asturias.py
           cp ranking_asturias.json web-auditor/public/ranking_asturias.json
+          cp historico_asturias.json web-auditor/public/historico_asturias.json
 
-      - name: Guardar nuevo ranking en GitHub
+      - name: Guardar nuevo ranking, histórico y mapa en GitHub
         run: |
           git config user.name "Auditor Municipal Bot"
           git config user.email "bot@users.noreply.github.com"
-          git add ranking_asturias.json web-auditor/public/ranking_asturias.json
-          git diff --staged --quiet || git commit -m "Actualizar ranking semanal de Asturias"
+          git add -A ranking_asturias.json historico_asturias.json web-auditor/public/
+          git diff --staged --quiet || git commit -m "Actualizar ranking semanal e histórico de Asturias"
           git push
