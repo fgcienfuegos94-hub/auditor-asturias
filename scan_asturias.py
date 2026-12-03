@@ -5,7 +5,7 @@ import ssl
 import socket
 import time
 import unicodedata
-from datetime import datetime
+from datetime import datetime, timezone
 from urllib.parse import urlparse
 import requests
 import dns.resolver
@@ -115,7 +115,6 @@ def simplificar_anillo(ring):
     return reducido
 
 def descargar_geojson_asturias(destino="web-auditor/public/asturias_concejos.geojson"):
-    """Descarga una sola vez el mapa ligero de los 78 concejos (INE) y lo enlaza con cada dominio."""
     if os.path.exists(destino) and os.path.getsize(destino) > 10000:
         print("Mapa asturias_concejos.geojson ya existe, se reutiliza.")
         return
@@ -293,7 +292,13 @@ def auditar_dns(dominio):
         estado = "mejorable"
     else:
         estado = "critico"
-    return {"spf": spf, "dmarc": dmarc, "politica_dmarc": politica_dmarc, "estado": estado}
+    return {
+        "dominio_auditado": dominio,
+        "spf": spf,
+        "dmarc": dmarc,
+        "politica_dmarc": politica_dmarc,
+        "estado": estado
+    }
 
 def auditar_ssl(dominio):
     ctx = ssl.create_default_context()
@@ -302,7 +307,8 @@ def auditar_ssl(dominio):
             with ctx.wrap_socket(sock, server_hostname=dominio) as ssock:
                 cert = ssock.getpeercert()
                 exp = datetime.strptime(cert["notAfter"], "%b %d %H:%M:%S %Y %Z")
-                dias = (exp - datetime.utcnow()).days
+                ahora_utc = datetime.now(timezone.utc).replace(tzinfo=None)
+                dias = (exp - ahora_utc).days
                 emisor = dict(x[0] for x in cert.get("issuer", [])).get("organizationName", "Desconocido")
                 return {
                     "valido": True,
@@ -314,6 +320,37 @@ def auditar_ssl(dominio):
     except Exception as e:
         return {"valido": False, "dias_restantes": None, "caduca": None, "emisor": None, "error": str(e), "estado": "critico"}
 
+def auditar_ssl_con_redireccion(dominio_entrada, host_final):
+    """Comprueba el SSL del dominio de entrada y del host final tras redirección."""
+    ssl_entrada = auditar_ssl(dominio_entrada)
+    if ssl_entrada["valido"]:
+        return {
+            **ssl_entrada,
+            "redireccion_sin_certificado": False,
+            "dominio_entrada": dominio_entrada,
+            "host_final": host_final
+        }
+
+    # Si el dominio de entrada falló pero la web redirige a otro host (ej. www. o dominio nuevo)
+    if host_final and host_final != dominio_entrada:
+        ssl_final = auditar_ssl(host_final)
+        if ssl_final["valido"]:
+            return {
+                **ssl_final,
+                "redireccion_sin_certificado": True,
+                "dominio_entrada": dominio_entrada,
+                "host_final": host_final,
+                "error_entrada": ssl_entrada.get("error"),
+                "estado": "mejorable"
+            }
+
+    return {
+        **ssl_entrada,
+        "redireccion_sin_certificado": False,
+        "dominio_entrada": dominio_entrada,
+        "host_final": host_final or dominio_entrada
+    }
+
 def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
     trackers_dict = {}
     librerias = []
@@ -322,6 +359,8 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
     set_cookies_raw = {}
     cookies_detalladas = []
     url_final = url
+    host_final = dominio_ref
+    dom_final = dominio_ref
     sede_en_portada = None
 
     context = browser.new_context(ignore_https_errors=True)
@@ -342,7 +381,8 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
 
     def capturar_respuesta(res):
         try:
-            if dominio_ref in res.url.lower():
+            es_doc = res.request.resource_type == "document"
+            if es_doc or dominio_ref in res.url.lower():
                 for h in res.headers_array():
                     if h["name"].lower() == "set-cookie":
                         parsed = analizar_set_cookie(h["value"])
@@ -358,6 +398,10 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
         resp = page.goto(url, timeout=15000, wait_until="domcontentloaded")
         page.wait_for_timeout(2500)
         url_final = page.url
+        parsed_final = urlparse(url_final)
+        if parsed_final.netloc:
+            host_final = parsed_final.netloc.lower().split(":")[0]
+            dom_final = host_final[4:] if host_final.startswith("www.") else host_final
 
         if resp:
             hdrs = {k.lower(): v for k, v in resp.headers.items()}
@@ -382,10 +426,10 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
                     ].join(' ').trim()
                 }))"""
             )
-            sede_en_portada = buscar_sede_en_enlaces(enlaces, dominio_ref)
+            sede_en_portada = buscar_sede_en_enlaces(enlaces, dom_final)
 
         for c in context.cookies():
-            cookies_detalladas.append(clasificar_cookie(c, dominio_ref))
+            cookies_detalladas.append(clasificar_cookie(c, dom_final))
 
         srcs = page.eval_on_selector_all("script[src]", "els => els.map(e => e.src)")
         vistos = set()
@@ -420,6 +464,8 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
 
         return {
             "url_final": url_final,
+            "host_final": host_final,
+            "dom_final": dom_final,
             "sede_en_portada": sede_en_portada,
             "cookies_previas": cookies_detalladas,
             "set_cookies_raw": list(set_cookies_raw.values()),
@@ -434,7 +480,8 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
         }
     except Exception as e:
         return {
-            "url_final": url, "sede_en_portada": None, "cookies_previas": [], "set_cookies_raw": [],
+            "url_final": url, "host_final": dominio_ref, "dom_final": dominio_ref,
+            "sede_en_portada": None, "cookies_previas": [], "set_cookies_raw": [],
             "trackers": [], "librerias": [], "cabeceras": cabeceras, "cabeceras_raw": {},
             "estado_cabeceras": "critico", "estado_privacidad": "critico", "estado_codigo": "critico",
             "accesible": False, "error": str(e)
@@ -480,8 +527,9 @@ def auditar_sede(browser, dominio, municipio, url_en_portada=None):
             "origen": origen, "detectada": False, "ssl": None, "web": None, "estado": "mejorable"
         }
 
-    ssl_sede = auditar_ssl(host_encontrado)
     web_sede = auditar_pagina_playwright(browser, url_encontrada, host_encontrado, buscar_sede=False)
+    host_sede_final = web_sede.get("host_final") or host_encontrado
+    ssl_sede = auditar_ssl_con_redireccion(host_encontrado, host_sede_final)
 
     if not ssl_sede["valido"] or web_sede["estado_privacidad"] == "critico" or web_sede["estado_cabeceras"] == "critico":
         estado_sede = "critico"
@@ -491,9 +539,9 @@ def auditar_sede(browser, dominio, municipio, url_en_portada=None):
         estado_sede = "ok"
 
     return {
-        "dominio": host_encontrado,
+        "dominio": host_sede_final,
         "url": web_sede.get("url_final") or url_encontrada,
-        "plataforma": detectar_plataforma_sede(host_encontrado, dominio),
+        "plataforma": detectar_plataforma_sede(host_sede_final, dominio),
         "origen": origen,
         "detectada": True,
         "ssl": ssl_sede,
@@ -501,11 +549,11 @@ def auditar_sede(browser, dominio, municipio, url_en_portada=None):
         "estado": estado_sede
     }
 
-def auditar_pagespeed(dominio):
+def auditar_pagespeed(host):
     if not USAR_PAGESPEED:
         return {"rendimiento": None, "accesibilidad": None, "estado": "sin_datos"}
     try:
-        api = f"https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://{dominio}&strategy=mobile&category=performance&category=accessibility"
+        api = f"https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=https://{host}&strategy=mobile&category=performance&category=accessibility"
         if PAGESPEED_API_KEY:
             api += f"&key={PAGESPEED_API_KEY}"
         r = requests.get(api, timeout=25)
@@ -529,6 +577,7 @@ def crear_snapshot(ayto):
         "sede_detectada": ayto["sede"].get("detectada", False),
         "sede_estado": ayto["sede"].get("estado", "mejorable"),
         "ssl_valido": ayto["ssl"].get("valido", False),
+        "ssl_redireccion_mal": ayto["ssl"].get("redireccion_sin_certificado", False),
         "acc": ayto["pagespeed"].get("accesibilidad")
     }
 
@@ -560,6 +609,9 @@ def detectar_cambios(prev, curr):
         cambios.append("Restableció un certificado HTTPS válido")
     elif prev["ssl_valido"] and not curr["ssl_valido"]:
         cambios.append("Fallo detectado en el certificado HTTPS principal")
+
+    if prev.get("ssl_redireccion_mal") and not curr.get("ssl_redireccion_mal") and curr["ssl_valido"]:
+        cambios.append("Corrigió el certificado SSL en la redirección del dominio de entrada")
 
     if not prev["sede_detectada"] and curr["sede_detectada"]:
         cambios.append("Sede Electrónica localizada y auditada")
@@ -610,7 +662,6 @@ def actualizar_historico(resultados, ruta="historico_asturias.json"):
 
         puntos = registro.setdefault("puntos", [])
         if puntos and puntos[-1].get("fecha") == hoy:
-            # Si se relanza el mismo día, conserva el último punto actualizado sin duplicar fecha
             puntos[-1]["score"] = ayto["score"]
             if delta != 0:
                 puntos[-1]["delta"] = delta
@@ -618,7 +669,7 @@ def actualizar_historico(resultados, ruta="historico_asturias.json"):
                 puntos[-1]["cambios"] = cambios
         else:
             puntos.append({"fecha": hoy, "score": ayto["score"], "delta": delta, "cambios": cambios})
-            registro["puntos"] = puntos[-26:]  # Últimos ~6 meses semanales
+            registro["puntos"] = puntos[-26:]
 
         if delta != 0 or cambios:
             eventos.insert(0, {
@@ -646,11 +697,28 @@ def ejecutar_ranking():
         browser = p.chromium.launch(headless=True)
         for idx, (municipio, dominio) in enumerate(CONCEJOS, 1):
             print(f"[{idx}/{len(CONCEJOS)}] Auditando {municipio} ({dominio})...")
-            dns_res = auditar_dns(dominio)
-            ssl_res = auditar_ssl(dominio)
+
+            # 1. Playwright primero para descubrir redirecciones (ej. ayto-castrillon.es -> castrillon.es o www.)
             web_res = auditar_pagina_playwright(browser, f"https://{dominio}", dominio, buscar_sede=True)
-            sede_res = auditar_sede(browser, dominio, municipio, web_res.get("sede_en_portada"))
-            ps_res = auditar_pagespeed(dominio)
+            host_final = web_res.get("host_final") or dominio
+            dom_final = web_res.get("dom_final") or dominio
+
+            # 2. SSL sobre dominio de entrada y host final
+            ssl_res = auditar_ssl_con_redireccion(dominio, host_final)
+
+            # 3. DNS sobre el dominio real (con respaldo al antiguo si el nuevo no tuviera correo)
+            dns_res = auditar_dns(dom_final)
+            if dns_res["estado"] == "critico" and dom_final != dominio:
+                dns_alt = auditar_dns(dominio)
+                if dns_alt["estado"] != "critico":
+                    dns_res = dns_alt
+
+            # 4. Sede y PageSpeed sobre la dirección real
+            sede_res = auditar_sede(browser, dom_final, municipio, web_res.get("sede_en_portada"))
+            ps_res = auditar_pagespeed(host_final)
+
+            if ssl_res.get("redireccion_sin_certificado"):
+                print(f"    -> Redirección sin certificado detectada: {dominio} -> {host_final} (SSL real OK)")
 
             def pts(estado, maximo):
                 if estado == "ok": return maximo
@@ -671,6 +739,8 @@ def ejecutar_ranking():
             resultados.append({
                 "municipio": municipio,
                 "dominio": dominio,
+                "dominio_real": dom_final,
+                "url_real": web_res.get("url_final") or f"https://{host_final}",
                 "fecha": datetime.now().strftime("%Y-%m-%d %H:%M"),
                 "score": score,
                 "delta": 0,
