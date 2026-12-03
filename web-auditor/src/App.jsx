@@ -1251,7 +1251,7 @@ export default function App() {
           </p>
           <p className="shrink-0">
             ¿Representas a un concejo y ya has corregido un hallazgo?{' '}
-            <a href="mailto: "redireccion-gmail.outer058@passinbox.com" className="text-emerald-400 hover:underline">
+            <a href="mailto:redireccion-gmail.outer058@passinbox.com" className="text-emerald-400 hover:underline">
               Solicitar revisión
             </a>
           </p>
