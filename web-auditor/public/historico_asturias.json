@@ -1,0 +1,2112 @@
+{
+  "ultima_actualizacion": "2026-12-03 01:33",
+  "concejos": {
+    "allande.es": {
+      "municipio": "Allande",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aller.es": {
+      "municipio": "Aller",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "amieva.es": {
+      "municipio": "Amieva",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aviles.es": {
+      "municipio": "Avilés",
+      "ultimo_snapshot": {
+        "score": 52,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 5,
+        "cabeceras": {
+          "hsts": true,
+          "csp": false,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 52,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "belmontedemiranda.es": {
+      "municipio": "Belmonte de Miranda",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "bimenes.es": {
+      "municipio": "Bimenes",
+      "ultimo_snapshot": {
+        "score": 42,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 5,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 42,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "boal.es": {
+      "municipio": "Boal",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "cabrales.es": {
+      "municipio": "Cabrales",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "cabranes.es": {
+      "municipio": "Cabranes",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "candamo.es": {
+      "municipio": "Candamo",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-cnarcea.es": {
+      "municipio": "Cangas del Narcea",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "cangasdeonis.es": {
+      "municipio": "Cangas de Onís",
+      "ultimo_snapshot": {
+        "score": 10,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "caravia.es": {
+      "municipio": "Caravia",
+      "ultimo_snapshot": {
+        "score": 50,
+        "dns_estado": "mejorable",
+        "priv_estado": "ok",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 50,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-carreno.es": {
+      "municipio": "Carreño",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-caso.es": {
+      "municipio": "Caso",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-castrillon.es": {
+      "municipio": "Castrillón",
+      "ultimo_snapshot": {
+        "score": 60,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 2,
+        "cabeceras": {
+          "hsts": true,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 60,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "castropol.es": {
+      "municipio": "Castropol",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayuntamientodecoana.com": {
+      "municipio": "Coaña",
+      "ultimo_snapshot": {
+        "score": 35,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 2,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "colunga.es": {
+      "municipio": "Colunga",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "corvera.es": {
+      "municipio": "Corvera de Asturias",
+      "ultimo_snapshot": {
+        "score": 10,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "cudillero.es": {
+      "municipio": "Cudillero",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "degana.es": {
+      "municipio": "Degaña",
+      "ultimo_snapshot": {
+        "score": 10,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "elfranco.es": {
+      "municipio": "El Franco",
+      "ultimo_snapshot": {
+        "score": 35,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "gijon.es": {
+      "municipio": "Gijón",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-gozon.org": {
+      "municipio": "Gozón",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-grado.es": {
+      "municipio": "Grado",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "grandasdesalime.es": {
+      "municipio": "Grandas de Salime",
+      "ultimo_snapshot": {
+        "score": 52,
+        "dns_estado": "mejorable",
+        "priv_estado": "ok",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 52,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ibias.es": {
+      "municipio": "Ibias",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "illano.es": {
+      "municipio": "Illano",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "illas.es": {
+      "municipio": "Illas",
+      "ultimo_snapshot": {
+        "score": 10,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "langreo.as": {
+      "municipio": "Langreo",
+      "ultimo_snapshot": {
+        "score": 15,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 15,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "lasregueras.es": {
+      "municipio": "Las Regueras",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-laviana.es": {
+      "municipio": "Laviana",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aytolena.es": {
+      "municipio": "Lena",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "llanera.es": {
+      "municipio": "Llanera",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayuntamientodellanes.com": {
+      "municipio": "Llanes",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "mieres.es": {
+      "municipio": "Mieres",
+      "ultimo_snapshot": {
+        "score": 52,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 2,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 52,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "morcin.es": {
+      "municipio": "Morcín",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "murosdenalon.es": {
+      "municipio": "Muros de Nalón",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-nava.es": {
+      "municipio": "Nava",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-navia.es": {
+      "municipio": "Navia",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aytonorena.es": {
+      "municipio": "Noreña",
+      "ultimo_snapshot": {
+        "score": 65,
+        "dns_estado": "ok",
+        "priv_estado": "mejorable",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 65,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "onis.es": {
+      "municipio": "Onís",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "oviedo.es": {
+      "municipio": "Oviedo",
+      "ultimo_snapshot": {
+        "score": 75,
+        "dns_estado": "ok",
+        "priv_estado": "ok",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 75,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-parres.es": {
+      "municipio": "Parres",
+      "ultimo_snapshot": {
+        "score": 57,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 5,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 57,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aytopenamelleraalta.es": {
+      "municipio": "Peñamellera Alta",
+      "ultimo_snapshot": {
+        "score": 30,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aytopbaja.es": {
+      "municipio": "Peñamellera Baja",
+      "ultimo_snapshot": {
+        "score": 10,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "pesoz.es": {
+      "municipio": "Pesoz",
+      "ultimo_snapshot": {
+        "score": 52,
+        "dns_estado": "mejorable",
+        "priv_estado": "ok",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 52,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-pilona.es": {
+      "municipio": "Piloña",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ponga.es": {
+      "municipio": "Ponga",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "pravia.es": {
+      "municipio": "Pravia",
+      "ultimo_snapshot": {
+        "score": 62,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 4,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 62,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "proaza.es": {
+      "municipio": "Proaza",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "quiros.es": {
+      "municipio": "Quirós",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ribadedeva.es": {
+      "municipio": "Ribadedeva",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-ribadesella.es": {
+      "municipio": "Ribadesella",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-riberadearriba.es": {
+      "municipio": "Ribera de Arriba",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayuntamientoderiosa.com": {
+      "municipio": "Riosa",
+      "ultimo_snapshot": {
+        "score": 15,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 15,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-salas.es": {
+      "municipio": "Salas",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "sanmartindeoscos.es": {
+      "municipio": "San Martín de Oscos",
+      "ultimo_snapshot": {
+        "score": 35,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "smra.org": {
+      "municipio": "San Martín del Rey Aurelio",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "santirsodeabres.es": {
+      "municipio": "San Tirso de Abres",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "santaeulaliadeoscos.es": {
+      "municipio": "Santa Eulalia de Oscos",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "santoadriano.org": {
+      "municipio": "Santo Adriano",
+      "ultimo_snapshot": {
+        "score": 55,
+        "dns_estado": "mejorable",
+        "priv_estado": "ok",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 55,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "sariego.org": {
+      "municipio": "Sariego",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-siero.es": {
+      "municipio": "Siero",
+      "ultimo_snapshot": {
+        "score": 60,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 3,
+        "cabeceras": {
+          "hsts": true,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 60,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "ayto-sobrescobio.es": {
+      "municipio": "Sobrescobio",
+      "ultimo_snapshot": {
+        "score": 35,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "somiedo.es": {
+      "municipio": "Somiedo",
+      "ultimo_snapshot": {
+        "score": 57,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 5,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 57,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "sotodelbarco.com": {
+      "municipio": "Soto del Barco",
+      "ultimo_snapshot": {
+        "score": 35,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "tapiadecasariego.es": {
+      "municipio": "Tapia de Casariego",
+      "ultimo_snapshot": {
+        "score": 40,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 40,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "taramundi.es": {
+      "municipio": "Taramundi",
+      "ultimo_snapshot": {
+        "score": 15,
+        "dns_estado": "critico",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 15,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "aytoteverga.org": {
+      "municipio": "Teverga",
+      "ultimo_snapshot": {
+        "score": 35,
+        "dns_estado": "ok",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "tineo.es": {
+      "municipio": "Tineo",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "valdes.es": {
+      "municipio": "Valdés",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "vegadeo.es": {
+      "municipio": "Vegadeo",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "villanuevadeoscos.es": {
+      "municipio": "Villanueva de Oscos",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "villaviciosa.es": {
+      "municipio": "Villaviciosa",
+      "ultimo_snapshot": {
+        "score": 20,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "villayon.es": {
+      "municipio": "Villayón",
+      "ultimo_snapshot": {
+        "score": 47,
+        "dns_estado": "mejorable",
+        "priv_estado": "ok",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 47,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    },
+    "yernesytameza.es": {
+      "municipio": "Yernes y Tameza",
+      "ultimo_snapshot": {
+        "score": 25,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
+        },
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": false,
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        }
+      ]
+    }
+  },
+  "eventos": []
+}
