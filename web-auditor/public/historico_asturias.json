@@ -1,5 +1,5 @@
 {
-  "ultima_actualizacion": "2026-12-03 01:33",
+  "ultima_actualizacion": "2026-12-06 04:15",
   "concejos": {
     "allande.es": {
       "municipio": "Allande",
@@ -17,11 +17,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -44,11 +51,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -71,11 +85,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -98,11 +119,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 52,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 52,
           "delta": 0,
           "cambios": []
@@ -125,11 +153,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -139,7 +174,7 @@
     "bimenes.es": {
       "municipio": "Bimenes",
       "ultimo_snapshot": {
-        "score": 42,
+        "score": 49,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 5,
@@ -151,7 +186,8 @@
         },
         "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "acc": null
       },
       "puntos": [
@@ -160,6 +196,14 @@
           "score": 42,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 49,
+          "delta": 7,
+          "cambios": [
+            "Restableció un certificado HTTPS válido"
+          ]
         }
       ]
     },
@@ -179,11 +223,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -206,11 +257,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -233,11 +291,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -260,11 +325,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -287,11 +359,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -301,8 +380,8 @@
     "cangasdeonis.es": {
       "municipio": "Cangas de Onís",
       "ultimo_snapshot": {
-        "score": 10,
-        "dns_estado": "critico",
+        "score": 20,
+        "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 0,
         "cabeceras": {
@@ -314,6 +393,7 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -322,6 +402,14 @@
           "score": 10,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 20,
+          "delta": 10,
+          "cambios": [
+            "Mejoró la protección del correo electrónico (SPF/DMARC)"
+          ]
         }
       ]
     },
@@ -341,11 +429,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 50,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 50,
           "delta": 0,
           "cambios": []
@@ -368,11 +463,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -395,11 +497,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -409,7 +518,7 @@
     "ayto-castrillon.es": {
       "municipio": "Castrillón",
       "ultimo_snapshot": {
-        "score": 60,
+        "score": 67,
         "dns_estado": "ok",
         "priv_estado": "critico",
         "n_trackers": 2,
@@ -421,7 +530,8 @@
         },
         "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "acc": null
       },
       "puntos": [
@@ -430,6 +540,14 @@
           "score": 60,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 67,
+          "delta": 7,
+          "cambios": [
+            "Restableció un certificado HTTPS válido"
+          ]
         }
       ]
     },
@@ -449,11 +567,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -476,11 +601,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 35,
           "delta": 0,
           "cambios": []
@@ -503,11 +635,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -530,11 +669,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 10,
           "delta": 0,
           "cambios": []
@@ -557,11 +703,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -584,11 +737,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 10,
           "delta": 0,
           "cambios": []
@@ -598,10 +758,10 @@
     "elfranco.es": {
       "municipio": "El Franco",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 40,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 1,
         "cabeceras": {
           "hsts": false,
           "csp": false,
@@ -609,8 +769,9 @@
           "x_content_type": false
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -619,6 +780,15 @@
           "score": 35,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 40,
+          "delta": 5,
+          "cambios": [
+            "Aparecieron 1 nuevo(s) rastreador(es) sin consentimiento",
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
@@ -638,11 +808,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -665,11 +842,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -692,11 +876,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -706,7 +897,7 @@
     "grandasdesalime.es": {
       "municipio": "Grandas de Salime",
       "ultimo_snapshot": {
-        "score": 52,
+        "score": 60,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -719,6 +910,7 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -726,6 +918,12 @@
           "fecha": "2026-12-03",
           "score": 52,
           "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 60,
+          "delta": 8,
           "cambios": []
         }
       ]
@@ -746,11 +944,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -773,11 +978,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -800,11 +1012,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 10,
           "delta": 0,
           "cambios": []
@@ -827,11 +1046,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 15,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 15,
           "delta": 0,
           "cambios": []
@@ -854,11 +1080,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -881,11 +1114,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -908,11 +1148,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -935,11 +1182,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -962,11 +1216,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -989,11 +1250,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 52,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 52,
           "delta": 0,
           "cambios": []
@@ -1016,11 +1284,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1043,11 +1318,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1070,11 +1352,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1097,11 +1386,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1111,9 +1407,9 @@
     "aytonorena.es": {
       "municipio": "Noreña",
       "ultimo_snapshot": {
-        "score": 65,
+        "score": 45,
         "dns_estado": "ok",
-        "priv_estado": "mejorable",
+        "priv_estado": "critico",
         "n_trackers": 0,
         "cabeceras": {
           "hsts": false,
@@ -1124,6 +1420,7 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1131,6 +1428,12 @@
           "fecha": "2026-12-03",
           "score": 65,
           "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 45,
+          "delta": -20,
           "cambios": []
         }
       ]
@@ -1151,11 +1454,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1178,11 +1488,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 75,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 75,
           "delta": 0,
           "cambios": []
@@ -1205,11 +1522,18 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 57,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 57,
           "delta": 0,
           "cambios": []
@@ -1232,11 +1556,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 30,
           "delta": 0,
           "cambios": []
@@ -1259,11 +1590,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 10,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 10,
           "delta": 0,
           "cambios": []
@@ -1273,7 +1611,7 @@
     "pesoz.es": {
       "municipio": "Pesoz",
       "ultimo_snapshot": {
-        "score": 52,
+        "score": 60,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -1286,6 +1624,7 @@
         "sede_detectada": true,
         "sede_estado": "mejorable",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1293,6 +1632,12 @@
           "fecha": "2026-12-03",
           "score": 52,
           "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 60,
+          "delta": 8,
           "cambios": []
         }
       ]
@@ -1313,11 +1658,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1340,11 +1692,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1354,8 +1713,8 @@
     "pravia.es": {
       "municipio": "Pravia",
       "ultimo_snapshot": {
-        "score": 62,
-        "dns_estado": "ok",
+        "score": 52,
+        "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 4,
         "cabeceras": {
@@ -1367,6 +1726,7 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1375,13 +1735,21 @@
           "score": 62,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 52,
+          "delta": -10,
+          "cambios": [
+            "Empeoró la protección del correo electrónico (SPF/DMARC)"
+          ]
         }
       ]
     },
     "proaza.es": {
       "municipio": "Proaza",
       "ultimo_snapshot": {
-        "score": 20,
+        "score": 25,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 0,
@@ -1391,9 +1759,10 @@
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1402,13 +1771,19 @@
           "score": 20,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 25,
+          "delta": 5,
+          "cambios": []
         }
       ]
     },
     "quiros.es": {
       "municipio": "Quirós",
       "ultimo_snapshot": {
-        "score": 20,
+        "score": 25,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 0,
@@ -1418,9 +1793,10 @@
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_detectada": false,
+        "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1428,6 +1804,12 @@
           "fecha": "2026-12-03",
           "score": 20,
           "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 25,
+          "delta": 5,
           "cambios": []
         }
       ]
@@ -1445,14 +1827,21 @@
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": true,
+        "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1475,11 +1864,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1502,11 +1898,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1529,11 +1932,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 15,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 15,
           "delta": 0,
           "cambios": []
@@ -1556,11 +1966,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1583,11 +2000,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 35,
           "delta": 0,
           "cambios": []
@@ -1610,11 +2034,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1637,11 +2068,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1664,11 +2102,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1691,11 +2136,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 55,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 55,
           "delta": 0,
           "cambios": []
@@ -1718,11 +2170,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -1745,11 +2204,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 60,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 60,
           "delta": 0,
           "cambios": []
@@ -1772,11 +2238,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 35,
           "delta": 0,
           "cambios": []
@@ -1786,19 +2259,20 @@
     "somiedo.es": {
       "municipio": "Somiedo",
       "ultimo_snapshot": {
-        "score": 57,
+        "score": 40,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 5,
+        "n_trackers": 0,
         "cabeceras": {
           "hsts": false,
-          "csp": true,
-          "x_frame": true,
-          "x_content_type": true
+          "csp": false,
+          "x_frame": false,
+          "x_content_type": false
         },
-        "sede_detectada": true,
+        "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1807,6 +2281,17 @@
           "score": 57,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 40,
+          "delta": -17,
+          "cambios": [
+            "Dejó de enviar la cabecera CSP",
+            "Dejó de enviar la cabecera X-Frame-Options",
+            "Dejó de enviar la cabecera X-Content-Type-Options",
+            "Eliminó 5 rastreador(es) previos al consentimiento"
+          ]
         }
       ]
     },
@@ -1826,11 +2311,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 35,
           "delta": 0,
           "cambios": []
@@ -1840,19 +2332,20 @@
     "tapiadecasariego.es": {
       "municipio": "Tapia de Casariego",
       "ultimo_snapshot": {
-        "score": 40,
+        "score": 35,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 3,
         "cabeceras": {
           "hsts": false,
           "csp": false,
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
+        "sede_detectada": true,
+        "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -1861,6 +2354,15 @@
           "score": 40,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 35,
+          "delta": -5,
+          "cambios": [
+            "Aparecieron 3 nuevo(s) rastreador(es) sin consentimiento",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -1880,11 +2382,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 15,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 15,
           "delta": 0,
           "cambios": []
@@ -1907,11 +2416,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 35,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 35,
           "delta": 0,
           "cambios": []
@@ -1934,11 +2450,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1961,11 +2484,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -1988,11 +2518,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -2015,11 +2552,18 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 25,
           "delta": 0,
           "cambios": []
@@ -2042,11 +2586,18 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
           "score": 20,
           "delta": 0,
           "cambios": []
@@ -2056,7 +2607,7 @@
     "villayon.es": {
       "municipio": "Villayón",
       "ultimo_snapshot": {
-        "score": 47,
+        "score": 55,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -2069,6 +2620,7 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -2076,6 +2628,12 @@
           "fecha": "2026-12-03",
           "score": 47,
           "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 55,
+          "delta": 8,
           "cambios": []
         }
       ]
@@ -2096,6 +2654,7 @@
         "sede_detectada": false,
         "sede_estado": "mejorable",
         "ssl_valido": false,
+        "ssl_redireccion_mal": false,
         "acc": null
       },
       "puntos": [
@@ -2104,9 +2663,164 @@
           "score": 25,
           "delta": 0,
           "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 25,
+          "delta": 0,
+          "cambios": []
         }
       ]
     }
   },
-  "eventos": []
+  "eventos": [
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Villayón",
+      "dominio": "villayon.es",
+      "score_anterior": 47,
+      "score_nuevo": 55,
+      "delta": 8,
+      "cambios": [
+        "Puntuación actualizada de 47 a 55/100"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Tapia de Casariego",
+      "dominio": "tapiadecasariego.es",
+      "score_anterior": 40,
+      "score_nuevo": 35,
+      "delta": -5,
+      "cambios": [
+        "Aparecieron 3 nuevo(s) rastreador(es) sin consentimiento",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Somiedo",
+      "dominio": "somiedo.es",
+      "score_anterior": 57,
+      "score_nuevo": 40,
+      "delta": -17,
+      "cambios": [
+        "Dejó de enviar la cabecera CSP",
+        "Dejó de enviar la cabecera X-Frame-Options",
+        "Dejó de enviar la cabecera X-Content-Type-Options",
+        "Eliminó 5 rastreador(es) previos al consentimiento"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Quirós",
+      "dominio": "quiros.es",
+      "score_anterior": 20,
+      "score_nuevo": 25,
+      "delta": 5,
+      "cambios": [
+        "Puntuación actualizada de 20 a 25/100"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Proaza",
+      "dominio": "proaza.es",
+      "score_anterior": 20,
+      "score_nuevo": 25,
+      "delta": 5,
+      "cambios": [
+        "Puntuación actualizada de 20 a 25/100"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Pravia",
+      "dominio": "pravia.es",
+      "score_anterior": 62,
+      "score_nuevo": 52,
+      "delta": -10,
+      "cambios": [
+        "Empeoró la protección del correo electrónico (SPF/DMARC)"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Pesoz",
+      "dominio": "pesoz.es",
+      "score_anterior": 52,
+      "score_nuevo": 60,
+      "delta": 8,
+      "cambios": [
+        "Puntuación actualizada de 52 a 60/100"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Noreña",
+      "dominio": "aytonorena.es",
+      "score_anterior": 65,
+      "score_nuevo": 45,
+      "delta": -20,
+      "cambios": [
+        "Puntuación actualizada de 65 a 45/100"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Grandas de Salime",
+      "dominio": "grandasdesalime.es",
+      "score_anterior": 52,
+      "score_nuevo": 60,
+      "delta": 8,
+      "cambios": [
+        "Puntuación actualizada de 52 a 60/100"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "El Franco",
+      "dominio": "elfranco.es",
+      "score_anterior": 35,
+      "score_nuevo": 40,
+      "delta": 5,
+      "cambios": [
+        "Aparecieron 1 nuevo(s) rastreador(es) sin consentimiento",
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Castrillón",
+      "dominio": "ayto-castrillon.es",
+      "score_anterior": 60,
+      "score_nuevo": 67,
+      "delta": 7,
+      "cambios": [
+        "Restableció un certificado HTTPS válido"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Cangas de Onís",
+      "dominio": "cangasdeonis.es",
+      "score_anterior": 10,
+      "score_nuevo": 20,
+      "delta": 10,
+      "cambios": [
+        "Mejoró la protección del correo electrónico (SPF/DMARC)"
+      ]
+    },
+    {
+      "fecha": "2026-12-06",
+      "municipio": "Bimenes",
+      "dominio": "bimenes.es",
+      "score_anterior": 42,
+      "score_nuevo": 49,
+      "delta": 7,
+      "cambios": [
+        "Restableció un certificado HTTPS válido"
+      ]
+    }
+  ]
 }
