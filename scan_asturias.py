@@ -298,6 +298,109 @@ def auditar_declaracion_accesibilidad(url_acc):
     except Exception as e:
         return {"encontrada": True, "url": url_acc, "http_ok": False, "anio_revision": None, "error": str(e), "estado": "mejorable"}
 
+def buscar_enlace_tematico(enlaces, url_base, patrones_texto, patrones_url):
+    """Localiza enlaces obligatorios en portada (Transparencia, Canal Ético, etc.)."""
+    mejor_url, mejor_score = None, 0
+    for item in enlaces:
+        href = (item.get("href") or "").strip()
+        if not href or href.startswith(("javascript:", "mailto:", "tel:", "#")):
+            continue
+        if not href.startswith(("http://", "https://")):
+            href = urljoin(url_base, href)
+        texto = normalizar(item.get("texto"))
+        href_norm = normalizar(href)
+        score = 0
+        if any(p in texto for p in patrones_texto):
+            score += 100
+        if any(p in href_norm for p in patrones_url):
+            score += 60
+        if score > mejor_score:
+            mejor_score = score
+            mejor_url = href
+    return mejor_url if mejor_score >= 60 else None
+
+def verificar_url_obligatoria(url_obj):
+    if not url_obj:
+        return {"encontrado": False, "url": None, "http_ok": False, "http_status": None}
+    try:
+        r = requests.get(url_obj, timeout=8, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0 AuditorAsturias/3.0"})
+        return {"encontrado": True, "url": r.url, "http_ok": r.status_code < 400, "http_status": r.status_code}
+    except Exception:
+        return {"encontrado": True, "url": url_obj, "http_ok": False, "http_status": None}
+
+def auditar_obligaciones_municipales(url_transparencia, url_canal_etico):
+    return {
+        "transparencia": verificar_url_obligatoria(url_transparencia),
+        "canal_etico": verificar_url_obligatoria(url_canal_etico),
+    }
+
+def auditar_formularios_page(page, dom_final):
+    """Inspecciona de forma pasiva todos los <form> del DOM en busca de envíos inseguros."""
+    try:
+        forms = page.eval_on_selector_all(
+            "form",
+            """els => els.map(f => {
+                const actionAttr = f.getAttribute('action') || '';
+                let actionAbs = '';
+                try { actionAbs = new URL(actionAttr || window.location.href, window.location.href).href; } catch { actionAbs = actionAttr; }
+                const method = (f.getAttribute('method') || 'GET').toUpperCase();
+                const inputs = Array.from(f.querySelectorAll('input, textarea, select')).map(i => ({
+                    type: (i.getAttribute('type') || i.tagName).toLowerCase(),
+                    name: (i.getAttribute('name') || i.getAttribute('id') || '').toLowerCase()
+                }));
+                return { action: actionAbs, method, inputs };
+            })"""
+        )
+    except Exception:
+        return {"total": 0, "inseguros_http": [], "get_sensibles": [], "externos": []}
+
+    inseguros_http, get_sensibles, externos = [], [], []
+    palabras_sensibles = ("pass", "clave", "contra", "dni", "nif", "nie", "iban", "cuenta", "telefono", "movil", "correo", "email")
+    for f in forms:
+        act = (f.get("action") or "").strip()
+        method = f.get("method") or "GET"
+        inputs = f.get("inputs") or []
+        host_act = urlparse(act).netloc.lower().split(":")[0] if act.startswith(("http://", "https://")) else ""
+        tiene_sensible = any(
+            i["type"] == "password" or any(p in i["name"] for p in palabras_sensibles)
+            for i in inputs
+        )
+        resumen = {"action": act[:140], "method": method, "n_campos": len(inputs)}
+        if act.startswith("http://"):
+            inseguros_http.append(resumen)
+        if method == "GET" and tiene_sensible:
+            get_sensibles.append(resumen)
+        if host_act and not host_act.endswith(dom_final) and tiene_sensible:
+            externos.append({**resumen, "host_destino": host_act})
+
+    return {
+        "total": len(forms),
+        "inseguros_http": inseguros_http[:5],
+        "get_sensibles": get_sensibles[:5],
+        "externos": externos[:5],
+    }
+
+def descubrir_subdominios_crtsh(dominio):
+    """Consulta pasiva a Certificate Transparency (crt.sh) sin tocar servidores del concejo."""
+    try:
+        r = requests.get(
+            f"https://crt.sh/?q=%25.{dominio}&output=json",
+            timeout=6,
+            headers={"User-Agent": "AuditorAsturiasOSINT/3.0"}
+        )
+        if r.status_code != 200:
+            return {"disponible": False, "total": 0, "lista": []}
+        encontrados = set()
+        for entry in r.json():
+            for linea in (entry.get("name_value") or "").splitlines():
+                h = linea.strip().lower().lstrip("*.")
+                if h.endswith(f".{dominio}") and h not in (dominio, f"www.{dominio}") and " " not in h:
+                    encontrados.add(h)
+        ordenados = sorted(encontrados)
+        return {"disponible": True, "total": len(ordenados), "lista": ordenados[:25]}
+    except Exception:
+        return {"disponible": False, "total": 0, "lista": []}
+
 def auditar_security_txt(host):
     """Comprueba la existencia del estándar RFC 9116 (/.well-known/security.txt)."""
     url = f"https://{host}/.well-known/security.txt"
@@ -517,6 +620,25 @@ def auditar_dns(dominio):
     else:
         estado = "critico"
 
+    ipv6_activo = False
+    caa_registros = []
+    mta_sts_activo = False
+    try:
+        ipv6_activo = len(dns.resolver.resolve(dominio, "AAAA")) > 0
+    except Exception:
+        pass
+    try:
+        caa_registros = [r.to_text() for r in dns.resolver.resolve(dominio, "CAA")][:4]
+    except Exception:
+        pass
+    try:
+        for r in dns.resolver.resolve(f"_mta-sts.{dominio}", "TXT"):
+            txt = "".join(s.decode("utf-8", errors="ignore") for s in r.strings)
+            if "v=stsv1" in txt.lower():
+                mta_sts_activo = True
+    except Exception:
+        pass
+
     return {
         "dominio_auditado": dominio,
         "spf": spf,
@@ -524,6 +646,9 @@ def auditar_dns(dominio):
         "dmarc": dmarc,
         "politica_dmarc": politica_dmarc,
         "dnssec": dnssec_activo,
+        "ipv6": ipv6_activo,
+        "caa": caa_registros,
+        "mta_sts": mta_sts_activo,
         "estado": estado
     }
 
@@ -687,6 +812,9 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
     dom_final = dominio_ref
     sede_en_portada = None
     url_accesibilidad = None
+    url_transparencia = None
+    url_canal_etico = None
+    formularios = {"total": 0, "inseguros_http": [], "get_sensibles": [], "externos": []}
     tecnologia = None
     prueba_cookies = None
 
@@ -772,6 +900,16 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
             )
             sede_en_portada = buscar_sede_en_enlaces(enlaces, dom_final)
             url_accesibilidad = buscar_enlace_accesibilidad(enlaces, url_final)
+            url_transparencia = buscar_enlace_tematico(
+                enlaces, url_final,
+                ("portal de transparencia", "transparencia"),
+                ("transparencia",)
+            )
+            url_canal_etico = buscar_enlace_tematico(
+                enlaces, url_final,
+                ("canal etico", "canal interno de informacion", "sistema interno de informacion", "canal de denuncias", "buzon etico", "canal antifraude"),
+                ("canal-etico", "canaletico", "denuncias", "antifraude", "canal-interno", "informante")
+            )
 
             html_dom = page.content()
             meta_gen = page.evaluate("() => document.querySelector('meta[name=\"generator\"]')?.content || ''")
@@ -788,6 +926,8 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
                 ev = evaluar_libreria(src)
                 if ev:
                     librerias.append(ev)
+
+        formularios = auditar_formularios_page(page, dom_final)
 
         # Prueba del botón "Rechazar cookies" solo en portada (después de capturar estado inicial)
         if es_portada:
@@ -822,6 +962,9 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
             "dom_final": dom_final,
             "sede_en_portada": sede_en_portada,
             "url_accesibilidad": url_accesibilidad,
+            "url_transparencia": url_transparencia,
+            "url_canal_etico": url_canal_etico,
+            "formularios": formularios,
             "tecnologia": tecnologia,
             "prueba_cookies": prueba_cookies,
             "cookies_previas": cookies_detalladas,
@@ -838,7 +981,7 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
     except Exception as e:
         return {
             "url_final": url, "host_final": dominio_ref, "dom_final": dominio_ref,
-            "sede_en_portada": None, "url_accesibilidad": None, "tecnologia": None, "prueba_cookies": None,
+            "sede_en_portada": None, "url_accesibilidad": None, "url_transparencia": None, "url_canal_etico": None, "formularios": {"total": 0, "inseguros_http": [], "get_sensibles": [], "externos": []}, "tecnologia": None, "prueba_cookies": None,
             "cookies_previas": [], "set_cookies_raw": [], "trackers": [], "librerias": [],
             "cabeceras": cabeceras, "cabeceras_raw": {},
             "estado_cabeceras": "critico", "estado_privacidad": "critico", "estado_codigo": "critico",
@@ -1086,6 +1229,8 @@ def ejecutar_ranking(modo_prueba=False):
             acc_legal = auditar_declaracion_accesibilidad(web_res.get("url_accesibilidad"))
             sec_txt = auditar_security_txt(host_final)
             proveedores = auditar_proveedores_infra(dom_final, host_final, sede_res.get("plataforma"))
+            obligaciones = auditar_obligaciones_municipales(web_res.get("url_transparencia"), web_res.get("url_canal_etico"))
+            subdominios = descubrir_subdominios_crtsh(dom_final)
 
             # 5. Google PageSpeed (en modo prueba rápida puedes saltarlo si no hay API Key)
             ps_res = auditar_pagespeed(host_final) if (not modo_prueba or PAGESPEED_API_KEY) else {"rendimiento": None, "accesibilidad": None, "estado": "sin_datos"}
@@ -1137,6 +1282,8 @@ def ejecutar_ranking(modo_prueba=False):
                 "accesibilidad_legal": acc_legal,
                 "security_txt": sec_txt,
                 "proveedores": proveedores,
+                "obligaciones_legales": obligaciones,
+                "subdominios_pasivos": subdominios,
                 "pagespeed": ps_res
             })
             if USAR_PAGESPEED and not PAGESPEED_API_KEY and not modo_prueba:

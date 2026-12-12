@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Shield, ArrowLeft, Search, Trophy, History, Server,
-  Scale, TrendingUp, TrendingDown, Minus
+  Shield, ArrowLeft, Search, List, History, Server,
+  Scale, BookOpen, TrendingUp, TrendingDown, Minus
 } from 'lucide-react';
+import PanelEjecutivo from './components/PanelEjecutivo';
 import MapaAsturias from './components/MapaAsturias';
 import Proveedores from './components/Proveedores';
 import Comparador from './components/Comparador';
+import Metodologia from './components/Metodologia';
 import DetalleForense from './components/DetalleForense';
-import { badgeEstado, colorNota } from './utils/auditoria';
+import { badgeEstado, colorNota, nivelMadurez } from './utils/auditoria';
 import {
   TRAMOS_POBLACION, COMARCAS_ASTURIAS,
   obtenerMetaConcejo, obtenerTramoPoblacion, formatearPoblacion
@@ -33,10 +35,11 @@ export default function App() {
   const [datos, setDatos] = useState([]);
   const [historico, setHistorico] = useState({ concejos: {}, eventos: [] });
   const [geojson, setGeojson] = useState(null);
-  const [pestana, setPestana] = useState('ranking');
+  const [pestana, setPestana] = useState('directorio');
   const [busqueda, setBusqueda] = useState('');
   const [tramo, setTramo] = useState('todos');
   const [comarca, setComarca] = useState('Todas');
+  const [orden, setOrden] = useState('alfabetico');
   const [seleccionado, setSeleccionado] = useState(null);
 
   useEffect(() => {
@@ -63,7 +66,7 @@ export default function App() {
   }, [datos]);
 
   const filtrados = useMemo(() => {
-    return datos.filter((d) => {
+    const base = datos.filter((d) => {
       const meta = obtenerMetaConcejo(d.dominio);
       const q = busqueda.toLowerCase();
       const coincideTexto =
@@ -74,7 +77,19 @@ export default function App() {
       const coincideComarca = comarca === 'Todas' || meta.comarca === comarca;
       return coincideTexto && coincideTramo && coincideComarca;
     });
-  }, [datos, busqueda, tramo, comarca]);
+
+    const copia = [...base];
+    if (orden === 'alfabetico') {
+      copia.sort((a, b) => a.municipio.localeCompare(b.municipio, 'es'));
+    } else if (orden === 'indice_desc') {
+      copia.sort((a, b) => (b.score || 0) - (a.score || 0) || a.municipio.localeCompare(b.municipio, 'es'));
+    } else if (orden === 'apoyo_primero') {
+      copia.sort((a, b) => (a.score || 0) - (b.score || 0) || a.municipio.localeCompare(b.municipio, 'es'));
+    } else if (orden === 'poblacion_desc') {
+      copia.sort((a, b) => (obtenerMetaConcejo(b.dominio).poblacion || 0) - (obtenerMetaConcejo(a.dominio).poblacion || 0));
+    }
+    return copia;
+  }, [datos, busqueda, tramo, comarca, orden]);
 
   const notaMediaFiltrada = useMemo(() => {
     if (!filtrados.length) return 0;
@@ -91,8 +106,8 @@ export default function App() {
               <Shield className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-bold tracking-tight">Auditor Municipal · 78 Concejos de Asturias</h1>
-              <p className="text-sm text-slate-400">Auditoría pública automatizada (OSINT) de portales y Sedes Electrónicas</p>
+              <h1 className="text-xl font-bold tracking-tight">Observatorio de Salud Digital · 78 Concejos de Asturias</h1>
+              <p className="text-sm text-slate-400">Seguimiento técnico público (OSINT pasivo) de portales y Sedes Electrónicas municipales</p>
             </div>
           </div>
           {seleccionado && (
@@ -100,25 +115,26 @@ export default function App() {
               onClick={() => setSeleccionado(null)}
               className="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-medium transition cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" /> Volver al Mapa y Ranking
+              <ArrowLeft className="w-4 h-4" /> Volver al Observatorio
             </button>
           )}
         </header>
 
         {!seleccionado ? (
           <div className="space-y-6">
+            <PanelEjecutivo datos={datos} />
             <MapaAsturias geojson={geojson} datos={datos} onSeleccionar={setSeleccionado} />
 
             {/* PESTAÑAS PRINCIPALES */}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap bg-slate-900 border border-slate-800 rounded-xl p-1 gap-1">
                 <button
-                  onClick={() => setPestana('ranking')}
+                  onClick={() => setPestana('directorio')}
                   className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
-                    pestana === 'ranking' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                    pestana === 'directorio' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
                   }`}
                 >
-                  <Trophy className="w-4 h-4" /> Ranking ({datos.length})
+                  <List className="w-4 h-4" /> Directorio ({datos.length})
                 </button>
                 <button
                   onClick={() => setPestana('muro')}
@@ -144,15 +160,22 @@ export default function App() {
                 >
                   <Scale className="w-4 h-4" /> Comparador
                 </button>
+                <button
+                  onClick={() => setPestana('metodologia')}
+                  className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+                    pestana === 'metodologia' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'
+                  }`}
+                >
+                  <BookOpen className="w-4 h-4" /> Metodología
+                </button>
               </div>
             </div>
 
-            {pestana === 'ranking' && (
+            {pestana === 'directorio' && (
               <div className="space-y-4">
-                {/* BARRA DE FILTROS JUSTOS (POBLACIÓN INE + COMARCA + BUSCADOR) */}
                 <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex flex-wrap items-center gap-2.5 flex-1">
-                    <div className="relative w-full sm:w-56">
+                    <div className="relative w-full sm:w-52">
                       <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                       <input
                         type="text"
@@ -182,13 +205,24 @@ export default function App() {
                         <option key={c} value={c}>{c === 'Todas' ? 'Todas las comarcas' : `Comarca: ${c}`}</option>
                       ))}
                     </select>
+
+                    <select
+                      value={orden}
+                      onChange={(e) => setOrden(e.target.value)}
+                      className="px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-sm text-slate-200 focus:border-emerald-500 focus:outline-none"
+                    >
+                      <option value="alfabetico">Orden: Alfabético (A–Z)</option>
+                      <option value="apoyo_primero">Orden: Apoyo prioritario primero</option>
+                      <option value="indice_desc">Orden: Índice de madurez (mayor a menor)</option>
+                      <option value="poblacion_desc">Orden: Población (INE)</option>
+                    </select>
                   </div>
 
                   <div className="text-xs text-slate-400 flex items-center gap-3">
                     <span>Mostrando <strong className="text-white">{filtrados.length}</strong></span>
                     <span>·</span>
                     <span>
-                      Nota media: <strong className={colorNota(notaMediaFiltrada)}>{notaMediaFiltrada}/100</strong>
+                      Índice medio: <strong className={colorNota(notaMediaFiltrada)}>{notaMediaFiltrada}/100</strong>
                     </span>
                   </div>
                 </div>
@@ -197,9 +231,8 @@ export default function App() {
                   <table className="w-full text-left text-sm">
                     <thead className="bg-slate-900/80 border-b border-slate-800 text-slate-400">
                       <tr>
-                        <th className="p-4">#</th>
                         <th className="p-4">Concejo</th>
-                        <th className="p-4">Nota</th>
+                        <th className="p-4">Madurez</th>
                         <th className="p-4 hidden md:table-cell">Correo</th>
                         <th className="p-4 hidden md:table-cell">Privacidad</th>
                         <th className="p-4 hidden md:table-cell">Sede Elec.</th>
@@ -207,15 +240,15 @@ export default function App() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/70">
-                      {filtrados.map((ayto, idx) => {
+                      {filtrados.map((ayto) => {
                         const meta = obtenerMetaConcejo(ayto.dominio);
+                        const niv = nivelMadurez(ayto.score);
                         return (
                           <tr
                             key={ayto.dominio}
                             onClick={() => setSeleccionado(ayto)}
                             className="hover:bg-slate-800/50 cursor-pointer transition"
                           >
-                            <td className="p-4 font-medium text-slate-500">{idx + 1}</td>
                             <td className="p-4">
                               <div className="font-semibold text-white">{ayto.municipio}</div>
                               <div className="text-xs text-slate-400">
@@ -223,8 +256,11 @@ export default function App() {
                               </div>
                             </td>
                             <td className="p-4">
-                              <div className="flex items-center gap-2">
-                                <span className={`font-bold text-base ${colorNota(ayto.score)}`}>{ayto.score}/100</span>
+                              <div className="flex flex-wrap items-center gap-2">
+                                <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${niv.clase}`}>
+                                  {niv.texto}
+                                </span>
+                                <span className={`font-bold text-sm ${colorNota(ayto.score)}`}>{ayto.score}/100</span>
                                 <BadgeDelta delta={ayto.delta} />
                               </div>
                             </td>
@@ -288,7 +324,7 @@ export default function App() {
                     <Minus className="w-6 h-6 text-slate-500 mx-auto" />
                     <p className="font-medium text-slate-200">Aún no hay cambios registrados entre capturas</p>
                     <p className="text-sm text-slate-400 max-w-xl mx-auto">
-                      Cada domingo el robot compara la nueva auditoría con la semana anterior. En cuanto un concejo active una cabecera, elimine un rastreador o mejore su puntuación, aparecerá aquí automáticamente.
+                      Cada domingo el observatorio compara la nueva captura con la semana anterior. En cuanto un concejo active una cabecera, elimine un rastreador o mejore su índice, aparecerá aquí automáticamente.
                     </p>
                   </div>
                 )}
@@ -302,6 +338,10 @@ export default function App() {
             {pestana === 'comparador' && (
               <Comparador datos={datos} onSeleccionar={setSeleccionado} />
             )}
+
+            {pestana === 'metodologia' && (
+              <Metodologia datos={datos} onSeleccionar={setSeleccionado} />
+            )}
           </div>
         ) : (
           <DetalleForense
@@ -312,12 +352,12 @@ export default function App() {
 
         <footer className="border-t border-slate-800 pt-6 pb-4 text-xs text-slate-400 flex flex-col sm:flex-row justify-between gap-3">
           <p>
-            Auditoría automatizada basada exclusivamente en información pública (OSINT), sin intrusión ni pruebas agresivas. Esta web no utiliza cookies ni rastreadores de terceros.
+            Observatorio automatizado basado exclusivamente en información pública (OSINT pasivo), sin intrusión ni pruebas agresivas. Esta web no utiliza cookies ni rastreadores de terceros.
           </p>
           <p className="shrink-0">
-            ¿Representas a un concejo y ya has corregido un hallazgo?{' '}
+            ¿Representas a un concejo y deseas revisar un dato?{' '}
             <a href="mailto:redireccion-gmail.outer058@passinbox.com" className="text-emerald-400 hover:underline">
-              Solicitar revisión
+              Protocolo de rectificación
             </a>
           </p>
         </footer>

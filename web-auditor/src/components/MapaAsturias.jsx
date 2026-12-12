@@ -134,13 +134,13 @@ export default function MapaAsturias({ geojson, datos, onSeleccionar }) {
 
         <div className="flex flex-wrap items-center gap-3 text-xs">
           <span className="inline-flex items-center gap-1.5 text-slate-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Óptimo ≥ 75 ({resumen.ok})
+            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" /> Consolidado ≥ 75 ({resumen.ok})
           </span>
           <span className="inline-flex items-center gap-1.5 text-slate-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> Mejorable 45–74 ({resumen.mej})
+            <span className="w-2.5 h-2.5 rounded-full bg-amber-500" /> En progreso 45–74 ({resumen.mej})
           </span>
           <span className="inline-flex items-center gap-1.5 text-slate-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Crítico {'<'} 45 ({resumen.crit})
+            <span className="w-2.5 h-2.5 rounded-full bg-rose-500" /> Apoyo prioritario {'<'} 45 ({resumen.crit})
           </span>
         </div>
       </div>

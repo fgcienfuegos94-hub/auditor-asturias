@@ -2,10 +2,10 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Mail, Cookie, Lock, ExternalLink, FileDown, Building2, Gauge,
   ShieldAlert, ChevronDown, ChevronUp, History, TrendingUp, TrendingDown,
-  Copy, Check, FileText, Server, ShieldCheck, X
+  Copy, Check, FileText, Server, ShieldCheck, X, ClipboardCheck
 } from 'lucide-react';
 import {
-  badgeEstado, colorNota, estiloSeveridad, fillMapa,
+  badgeEstado, colorNota, nivelMadurez, estiloSeveridad, fillMapa,
   generarHallazgos, generarTextoInstancia, descargarPDF
 } from '../utils/auditoria';
 import { obtenerMetaConcejo, formatearPoblacion } from '../data/concejosMeta';
@@ -118,7 +118,7 @@ function ModalInstancia({ ayto, onCerrar }) {
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2500);
     } catch {
-      // Respaldo si el navegador restringe clipboard
+      // Sin acción si el navegador restringe el portapapeles
     }
   };
 
@@ -202,15 +202,20 @@ function FichaForense({ hallazgo, dominio, forzarAbierto }) {
     <div className="bg-slate-900/40">
       <button
         onClick={() => setAbierto((v) => !v)}
-        className="w-full text-left px-6 py-4 hover:bg-slate-800/40 transition cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 items-center"
+        className="w-full text-left px-6 py-4 hover:bg-slate-800/40 transition cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
       >
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-2 flex flex-wrap items-center gap-1.5">
           <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium border ${sev.clase}`}>
             {sev.label}
           </span>
+          {hallazgo.codigoNorma && (
+            <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono bg-slate-950 text-slate-300 border border-slate-700">
+              {hallazgo.codigoNorma}
+            </span>
+          )}
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-5">
           <div className="font-semibold text-sm text-slate-100">{hallazgo.titulo}</div>
           <div className="text-xs text-slate-400 mt-0.5">{hallazgo.subtituloNorma}</div>
         </div>
@@ -308,6 +313,7 @@ export default function DetalleForense({ ayto, registroHistorico }) {
 
   const hallazgos = useMemo(() => generarHallazgos(ayto), [ayto]);
   const meta = useMemo(() => obtenerMetaConcejo(ayto.dominio), [ayto.dominio]);
+  const nivel = useMemo(() => nivelMadurez(ayto.score), [ayto.score]);
   const porPanel = (clave) => hallazgos.filter((h) => h.panel === clave);
 
   const urlWebReal = ayto.url_real || (ayto.web?.url_final?.startsWith('http') ? ayto.web.url_final : `https://${ayto.dominio}`);
@@ -321,6 +327,15 @@ export default function DetalleForense({ ayto, registroHistorico }) {
       ? 'mejorable'
       : 'ok';
 
+  const itemsOblig = porPanel('obligaciones');
+  const estadoOblig = itemsOblig.length === 0
+    ? 'sin_datos'
+    : itemsOblig.some((h) => h.severidad === 'alta')
+      ? 'critico'
+      : itemsOblig.some((h) => h.severidad === 'media' || h.severidad === 'baja')
+        ? 'mejorable'
+        : 'ok';
+
   const cabSedeActivas = ayto.sede?.web?.cabeceras
     ? Object.values(ayto.sede.web.cabeceras).filter(Boolean).length
     : null;
@@ -328,10 +343,10 @@ export default function DetalleForense({ ayto, registroHistorico }) {
   const paneles = [
     {
       clave: 'correo',
-      titulo: '1. Seguridad del Correo y DNS (SPF, DMARC y DNSSEC)',
+      titulo: '1. Seguridad del Correo y DNS (SPF, DMARC, DNSSEC, IPv6, CAA)',
       icono: Mail,
       estado: ayto.dns.estado,
-      resumen: `SPF: ${ayto.dns.spf ? 'Presente' : 'Ausente'} · DMARC: ${ayto.dns.politica_dmarc || (ayto.dns.dmarc ? 'Presente' : 'Ausente')}${typeof ayto.dns.dnssec === 'boolean' ? ` · DNSSEC: ${ayto.dns.dnssec ? 'Activo' : 'No'}` : ''}`,
+      resumen: `SPF: ${ayto.dns.politica_spf || (ayto.dns.spf ? 'Presente' : 'Ausente')} · DMARC: ${ayto.dns.politica_dmarc || 'ninguna'}${typeof ayto.dns.dnssec === 'boolean' ? ` · DNSSEC: ${ayto.dns.dnssec ? 'Sí' : 'No'}` : ''}`,
     },
     {
       clave: 'privacidad',
@@ -365,7 +380,7 @@ export default function DetalleForense({ ayto, registroHistorico }) {
       estado: ayto.pagespeed?.estado || 'sin_datos',
       resumen: ayto.pagespeed?.accesibilidad != null
         ? `Accesibilidad: ${ayto.pagespeed.accesibilidad}/100 · Rendimiento móvil: ${ayto.pagespeed.rendimiento}/100`
-        : 'Sin datos de Google PageSpeed en esta captura (no penaliza la nota)',
+        : 'Sin datos de Google PageSpeed en esta captura (no penaliza el índice)',
     },
     {
       clave: 'codigo_ssl',
@@ -376,6 +391,15 @@ export default function DetalleForense({ ayto, registroHistorico }) {
         ? `SSL: Web real válida (${ayto.ssl.dias_restantes} días) · Redirección sin certificado · Librerías: ${ayto.web.librerias?.length || 0}`
         : `SSL: ${ayto.ssl.valido ? `${ayto.ssl.dias_restantes} días (${ayto.ssl.tls_version || 'HTTPS'})` : 'Error'} · Librerías: ${ayto.web.librerias?.length || 0}`,
     },
+    {
+      clave: 'obligaciones',
+      titulo: '7. Obligaciones Municipales, Formularios y Superficie Pasiva (crt.sh)',
+      icono: ClipboardCheck,
+      estado: estadoOblig,
+      resumen: ayto.obligaciones_legales || ayto.web?.formularios
+        ? `Formularios: ${(ayto.web?.formularios?.total || 0) + (ayto.sede?.web?.formularios?.total || 0)} · Transparencia: ${ayto.obligaciones_legales?.transparencia?.http_ok ? 'OK' : 'No loc.'} · Canal Ético: ${ayto.obligaciones_legales?.canal_etico?.http_ok ? 'OK' : 'No loc.'}${ayto.subdominios_pasivos?.disponible ? ` · Subdominios: ${ayto.subdominios_pasivos.total}` : ''}`
+        : 'Disponible tras ejecutar la próxima captura del motor v3.0',
+    },
   ];
 
   return (
@@ -384,6 +408,9 @@ export default function DetalleForense({ ayto, registroHistorico }) {
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <h2 className="text-2xl font-bold">{ayto.municipio}</h2>
+            <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${nivel.clase}`}>
+              {nivel.texto}
+            </span>
             <span className="px-2.5 py-0.5 rounded-full text-xs bg-slate-800 text-slate-300 border border-slate-700">
               {meta.comarca} · {formatearPoblacion(meta.poblacion)}
             </span>
@@ -405,7 +432,7 @@ export default function DetalleForense({ ayto, registroHistorico }) {
 
         <div className="flex flex-wrap items-center gap-3">
           <div className="text-right mr-2">
-            <div className="text-xs text-slate-400">Puntuación Global</div>
+            <div className="text-xs text-slate-400">Índice de Madurez</div>
             <div className="flex items-center justify-end gap-2">
               <div className={`text-3xl font-bold ${colorNota(ayto.score)}`}>{ayto.score}/100</div>
               <BadgeDelta delta={ayto.delta} />
@@ -432,7 +459,7 @@ export default function DetalleForense({ ayto, registroHistorico }) {
         </div>
       </div>
 
-      {/* RADIOGRAFÍA TÉCNICA PASIVA E INSIGNIAS AVANZADAS (V2.0) */}
+      {/* RADIOGRAFÍA TÉCNICA PASIVA E INSIGNIAS AVANZADAS */}
       {(tec || prov || ayto.security_txt) && (
         <section className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="bg-slate-900 border border-slate-800 rounded-xl p-4">
@@ -470,6 +497,16 @@ export default function DetalleForense({ ayto, registroHistorico }) {
               <span className={`px-2 py-0.5 rounded-md border ${ayto.security_txt?.presente ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-950 text-slate-500 border-slate-800'}`}>
                 security.txt: {ayto.security_txt?.presente ? 'Sí' : 'No'}
               </span>
+              {typeof ayto.dns?.ipv6 === 'boolean' && (
+                <span className={`px-2 py-0.5 rounded-md border ${ayto.dns.ipv6 ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-950 text-slate-500 border-slate-800'}`}>
+                  IPv6: {ayto.dns.ipv6 ? 'Sí' : 'No'}
+                </span>
+              )}
+              {Array.isArray(ayto.dns?.caa) && (
+                <span className={`px-2 py-0.5 rounded-md border ${ayto.dns.caa.length ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-slate-950 text-slate-500 border-slate-800'}`}>
+                  CAA: {ayto.dns.caa.length ? 'Sí' : 'No'}
+                </span>
+              )}
             </div>
           </div>
         </section>
@@ -530,7 +567,7 @@ export default function DetalleForense({ ayto, registroHistorico }) {
                   ))
                 ) : (
                   <div className="p-5 text-sm text-slate-400">
-                    No se obtuvieron datos en este escaneo (por ejemplo, límite temporal de la API gratuita de Google PageSpeed).
+                    Sin datos en esta captura (se completará automáticamente en el próximo ciclo de escaneo).
                   </div>
                 )}
               </div>
