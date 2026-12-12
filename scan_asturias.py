@@ -1,4 +1,5 @@
 import os
+import sys
 import json
 import re
 import ssl
@@ -6,7 +7,7 @@ import socket
 import time
 import unicodedata
 from datetime import datetime, timezone
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 import requests
 import dns.resolver
 from playwright.sync_api import sync_playwright
@@ -81,6 +82,28 @@ EXCLUIR_SEDES = (
     "catastro", "administracion.gob", "clave.gob", "fnmt.es", "policia.es",
     "asturias.es", "tributosdelprincipado", "boe.es", "bopa", "gob.es/es"
 )
+
+PATRONES_RECHAZAR = (
+    "rechazar", "denegar", "no aceptar", "solo necesarias", "solo esenciales",
+    "solo tecnicas", "unicamente necesarias", "reject", "decline", "deny", "refuse"
+)
+PATRONES_ACEPTAR = (
+    "aceptar", "permitir todas", "consentir", "estoy de acuerdo", "accept", "allow all"
+)
+
+PROVEEDORES_CONOCIDOS = [
+    ("asac.as", "ASAC Comunicaciones"), ("cpd.as", "ASAC Comunicaciones"),
+    ("asturias.es", "Principado de Asturias"), ("princast", "Principado de Asturias"),
+    ("cloudflare", "Cloudflare"), ("dinahosting", "Dinahosting"),
+    ("arsys", "Arsys"), ("cdmon", "cdmon"), ("nominalia", "Nominalia"),
+    ("ovh", "OVHcloud"), ("hetzner", "Hetzner"), ("ionos", "IONOS"),
+    ("1and1", "IONOS"), ("amazonaws", "Amazon AWS"), ("googleusercontent", "Google Cloud"),
+    ("azure", "Microsoft Azure"), ("telefonica", "Telefónica"), ("rima-tde", "Telefónica"),
+    ("acens", "Acens (Telefónica)"), ("espublico", "esPublico"), ("sedelectronica", "esPublico"),
+    ("hostalia", "Hostalia"), ("raiola", "Raiola Networks"), ("webempresa", "Webempresa"),
+    ("dondominio", "DonDominio"), ("sered", "Sered"), ("siteground", "SiteGround"),
+    ("profesionalhosting", "ProfesionalHosting"), ("nic.es", "Red.es"),
+]
 
 def normalizar(texto):
     t = unicodedata.normalize("NFKD", texto or "").encode("ascii", "ignore").decode("ascii")
@@ -163,6 +186,13 @@ def descargar_geojson_asturias(destino="web-auditor/public/asturias_concejos.geo
     except Exception as e:
         print(f"Aviso descargando GeoJSON (el escaneo continúa): {e}")
 
+def identificar_proveedor(textos):
+    combinado = " ".join(t.lower() for t in textos if t)
+    for patron, nombre in PROVEEDORES_CONOCIDOS:
+        if patron in combinado:
+            return nombre
+    return None
+
 def detectar_plataforma_sede(host, dominio_ayto):
     h = host.lower()
     if "sedelectronica.es" in h:
@@ -205,6 +235,179 @@ def buscar_sede_en_enlaces(enlaces, dominio_ayto):
             mejor_score = score
             mejor_url = href
     return mejor_url if mejor_score >= 60 else None
+
+def buscar_enlace_accesibilidad(enlaces, url_base):
+    """Localiza el enlace obligatorio a la Declaración de Accesibilidad (RD 1112/2018)."""
+    mejor_url = None
+    mejor_score = 0
+    for item in enlaces:
+        href = (item.get("href") or "").strip()
+        if not href or href.startswith(("javascript:", "mailto:", "tel:", "#")):
+            continue
+        if not href.startswith(("http://", "https://")):
+            href = urljoin(url_base, href)
+        texto = normalizar(item.get("texto"))
+        href_norm = normalizar(href)
+        score = 0
+        if "declaracion de accesibilidad" in texto:
+            score += 120
+        elif "accesibilidad" in texto:
+            score += 90
+        if "accesibilidad" in href_norm or "accessibility" in href_norm:
+            score += 60
+        if score > mejor_score:
+            mejor_score = score
+            mejor_url = href
+    return mejor_url if mejor_score >= 60 else None
+
+def auditar_declaracion_accesibilidad(url_acc):
+    """Comprueba si la Declaración de Accesibilidad carga sin 404 y extrae su año de revisión."""
+    if not url_acc:
+        return {"encontrada": False, "url": None, "http_ok": False, "anio_revision": None, "estado": "mejorable"}
+    try:
+        r = requests.get(url_acc, timeout=10, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0 AuditorAsturias/2.0"})
+        http_ok = (r.status_code == 200)
+        anio = None
+        if http_ok and r.text:
+            texto_plano = re.sub(r"<[^>]+>", " ", r.text)
+            # Buscar años entre 2018 y 2026 cerca de palabras de revisión o el más reciente del documento
+            cerca = re.findall(r"(?:revisi[oó]n|actualiza|elabora|prepar[oó]|declaraci[oó]n)[^.]{0,120}?(201[89]|202[0-6])", texto_plano, flags=re.IGNORECASE)
+            if cerca:
+                anio = max(int(a) for a in cerca)
+            else:
+                todos = re.findall(r"\b(201[89]|202[0-6])\b", texto_plano)
+                if todos:
+                    anio = max(int(a) for a in todos)
+
+        anio_actual = datetime.now().year
+        if not http_ok:
+            estado = "critico"
+        elif anio and anio >= anio_actual - 1:
+            estado = "ok"
+        else:
+            estado = "mejorable"
+
+        return {
+            "encontrada": True,
+            "url": r.url,
+            "http_status": r.status_code,
+            "http_ok": http_ok,
+            "anio_revision": anio,
+            "estado": estado
+        }
+    except Exception as e:
+        return {"encontrada": True, "url": url_acc, "http_ok": False, "anio_revision": None, "error": str(e), "estado": "mejorable"}
+
+def auditar_security_txt(host):
+    """Comprueba la existencia del estándar RFC 9116 (/.well-known/security.txt)."""
+    url = f"https://{host}/.well-known/security.txt"
+    try:
+        r = requests.get(url, timeout=6, allow_redirects=True)
+        body = (r.text or "").strip()
+        es_html = "<html" in body[:300].lower() or "<!doctype html" in body[:300].lower()
+        if r.status_code == 200 and not es_html and "contact:" in body.lower():
+            contactos = re.findall(r"(?im)^Contact:\s*(.+)$", body)
+            expira = re.findall(r"(?im)^Expires:\s*(.+)$", body)
+            return {
+                "presente": True,
+                "url": r.url,
+                "contactos": [c.strip() for c in contactos[:3]],
+                "expira": expira[0].strip() if expira else None,
+                "extracto": "\n".join(body.splitlines()[:8])
+            }
+    except Exception:
+        pass
+    return {"presente": False, "url": url, "contactos": [], "expira": None, "extracto": None}
+
+def detectar_tecnologia_y_fugas(hdrs, html, meta_generator):
+    """Identifica de forma 100 % pasiva el CMS y si las cabeceras filtran versiones exactas."""
+    h_low = (html or "").lower()
+    gen = (meta_generator or "").strip()
+    gen_low = gen.lower()
+    cms = "No identificado"
+
+    if "wp-content" in h_low or "wp-includes" in h_low or "wordpress" in gen_low:
+        cms = "WordPress"
+    elif "liferay" in h_low or "liferay-portal" in hdrs or "liferay" in gen_low:
+        cms = "Liferay"
+    elif "drupal" in gen_low or "/sites/default/files" in h_low or "x-drupal-cache" in hdrs:
+        cms = "Drupal"
+    elif "joomla" in gen_low or "/media/jui/" in h_low:
+        cms = "Joomla"
+    elif "typo3" in gen_low or "typo3temp" in h_low:
+        cms = "TYPO3"
+    elif "umbraco" in h_low:
+        cms = "Umbraco"
+    elif "plone" in gen_low or "plone" in h_low:
+        cms = "Plone"
+
+    server_hdr = hdrs.get("server", "")
+    powered_hdr = hdrs.get("x-powered-by", "")
+    liferay_hdr = hdrs.get("liferay-portal", "")
+
+    # Detecta si la cabecera Server o X-Powered-By revela números de versión (ej. Apache/2.4.52 o PHP/7.4)
+    fugas = []
+    if server_hdr and re.search(r"\d+\.\d+", server_hdr):
+        fugas.append(f"Server: {server_hdr}")
+    if powered_hdr:
+        fugas.append(f"X-Powered-By: {powered_hdr}")
+    if liferay_hdr:
+        fugas.append(f"Liferay-Portal: {liferay_hdr}")
+
+    # Tipo de servidor web (útil para dar soluciones exactas de Apache/Nginx/IIS en la web)
+    s_low = server_hdr.lower()
+    if "nginx" in s_low:
+        servidor_tipo = "Nginx"
+    elif "apache" in s_low:
+        servidor_tipo = "Apache"
+    elif "iis" in s_low or "microsoft" in s_low:
+        servidor_tipo = "IIS"
+    elif "cloudflare" in s_low:
+        servidor_tipo = "Cloudflare"
+    elif "litespeed" in s_low:
+        servidor_tipo = "LiteSpeed"
+    else:
+        servidor_tipo = "Genérico"
+
+    return {
+        "cms": cms,
+        "generator": gen or None,
+        "servidor_raw": server_hdr or None,
+        "servidor_tipo": servidor_tipo,
+        "x_powered_by": powered_hdr or None,
+        "fugas_version": fugas
+    }
+
+def auditar_proveedores_infra(dominio, host_final, sede_plataforma):
+    """Resuelve registros NS (DNS) e IP/PTR (hosting) para la radiografía de proveedores."""
+    ns_list = []
+    try:
+        ns_list = sorted(str(r.target).rstrip(".").lower() for r in dns.resolver.resolve(dominio, "NS"))
+    except Exception:
+        pass
+
+    ip_web = None
+    ptr_web = None
+    try:
+        ip_web = socket.gethostbyname(host_final)
+        try:
+            ptr_web = socket.gethostbyaddr(ip_web)[0].lower()
+        except Exception:
+            pass
+    except Exception:
+        pass
+
+    prov_dns = identificar_proveedor(ns_list) or (ns_list[0].split(".", 1)[-1] if ns_list and "." in ns_list[0] else "Desconocido")
+    prov_hosting = identificar_proveedor([ptr_web, host_final]) or (ptr_web or "No identificado")
+
+    return {
+        "ns": ns_list[:4],
+        "proveedor_dns": prov_dns,
+        "ip_web": ip_web,
+        "ptr_web": ptr_web,
+        "proveedor_hosting": prov_hosting,
+        "proveedor_sede": sede_plataforma or "No localizada"
+    }
 
 def analizar_set_cookie(valor_raw):
     partes = [p.strip() for p in valor_raw.split(";") if p.strip()]
@@ -269,6 +472,7 @@ def evaluar_libreria(src):
 
 def auditar_dns(dominio):
     spf, dmarc = None, None
+    dnssec_activo = False
     try:
         for r in dns.resolver.resolve(dominio, "TXT"):
             if "v=spf1" in r.to_text():
@@ -281,6 +485,12 @@ def auditar_dns(dominio):
                 dmarc = r.to_text().strip('"')
     except Exception:
         pass
+    try:
+        ds = dns.resolver.resolve(dominio, "DS")
+        dnssec_activo = len(ds) > 0
+    except Exception:
+        dnssec_activo = False
+
     politica_dmarc = "ninguna"
     if dmarc:
         if "p=reject" in dmarc: politica_dmarc = "reject"
@@ -297,8 +507,37 @@ def auditar_dns(dominio):
         "spf": spf,
         "dmarc": dmarc,
         "politica_dmarc": politica_dmarc,
+        "dnssec": dnssec_activo,
         "estado": estado
     }
+
+def comprobar_tls_obsoleto(dominio):
+    """Comprueba si el servidor aún acepta protocolos prohibidos por el ENS (TLS 1.0 o TLS 1.1)."""
+    obsoletos = []
+    pruebas = []
+    if hasattr(ssl.TLSVersion, "TLSv1"):
+        pruebas.append(("TLS 1.0", ssl.TLSVersion.TLSv1))
+    if hasattr(ssl.TLSVersion, "TLSv1_1"):
+        pruebas.append(("TLS 1.1", ssl.TLSVersion.TLSv1_1))
+
+    for etiqueta, version_tls in pruebas:
+        try:
+            ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+            ctx.check_hostname = False
+            ctx.verify_mode = ssl.CERT_NONE
+            try:
+                ctx.set_ciphers("ALL:@SECLEVEL=0")
+            except Exception:
+                pass
+            ctx.minimum_version = version_tls
+            ctx.maximum_version = version_tls
+            with socket.create_connection((dominio, 443), timeout=3) as sock:
+                with ctx.wrap_socket(sock, server_hostname=dominio) as ssock:
+                    if ssock.version():
+                        obsoletos.append(etiqueta)
+        except Exception:
+            pass
+    return obsoletos
 
 def auditar_ssl(dominio):
     ctx = ssl.create_default_context()
@@ -306,22 +545,29 @@ def auditar_ssl(dominio):
         with socket.create_connection((dominio, 443), timeout=5) as sock:
             with ctx.wrap_socket(sock, server_hostname=dominio) as ssock:
                 cert = ssock.getpeercert()
+                tls_version = ssock.version()
                 exp = datetime.strptime(cert["notAfter"], "%b %d %H:%M:%S %Y %Z")
                 ahora_utc = datetime.now(timezone.utc).replace(tzinfo=None)
                 dias = (exp - ahora_utc).days
                 emisor = dict(x[0] for x in cert.get("issuer", [])).get("organizationName", "Desconocido")
+                tls_obsoletos = comprobar_tls_obsoleto(dominio)
+                estado = "ok" if (dias > 30 and not tls_obsoletos) else "mejorable"
                 return {
                     "valido": True,
                     "dias_restantes": dias,
                     "caduca": exp.strftime("%Y-%m-%d"),
                     "emisor": emisor,
-                    "estado": "ok" if dias > 30 else "mejorable"
+                    "tls_version": tls_version,
+                    "tls_obsoletos": tls_obsoletos,
+                    "estado": estado
                 }
     except Exception as e:
-        return {"valido": False, "dias_restantes": None, "caduca": None, "emisor": None, "error": str(e), "estado": "critico"}
+        return {
+            "valido": False, "dias_restantes": None, "caduca": None, "emisor": None,
+            "tls_version": None, "tls_obsoletos": [], "error": str(e), "estado": "critico"
+        }
 
 def auditar_ssl_con_redireccion(dominio_entrada, host_final):
-    """Comprueba el SSL del dominio de entrada y del host final tras redirección."""
     ssl_entrada = auditar_ssl(dominio_entrada)
     if ssl_entrada["valido"]:
         return {
@@ -331,7 +577,6 @@ def auditar_ssl_con_redireccion(dominio_entrada, host_final):
             "host_final": host_final
         }
 
-    # Si el dominio de entrada falló pero la web redirige a otro host (ej. www. o dominio nuevo)
     if host_final and host_final != dominio_entrada:
         ssl_final = auditar_ssl(host_final)
         if ssl_final["valido"]:
@@ -351,7 +596,70 @@ def auditar_ssl_con_redireccion(dominio_entrada, host_final):
         "host_final": host_final or dominio_entrada
     }
 
-def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
+def probar_banner_rechazo(page, trackers_ref):
+    """Detecta si hay banner de cookies, si ofrece botón de Rechazar en 1ª capa y si lo respeta."""
+    resultado = {
+        "banner_detectado": False,
+        "tiene_boton_rechazar": False,
+        "texto_boton_rechazar": None,
+        "trackers_tras_rechazar": [],
+        "respeta_rechazo": None
+    }
+    try:
+        elementos = page.locator("button, a, input[type='button'], [role='button']")
+        total = min(elementos.count(), 120)
+        boton_rechazar = None
+        hay_aceptar = False
+
+        for i in range(total):
+            try:
+                el = elementos.nth(i)
+                if not el.is_visible(timeout=80):
+                    continue
+                txt_raw = (el.inner_text(timeout=120) or el.get_attribute("value") or "").strip()
+                if not txt_raw or len(txt_raw) > 50:
+                    continue
+                txt = normalizar(txt_raw)
+                if any(p in txt for p in PATRONES_RECHAZAR):
+                    boton_rechazar = el
+                    resultado["tiene_boton_rechazar"] = True
+                    resultado["texto_boton_rechazar"] = txt_raw
+                    resultado["banner_detectado"] = True
+                    break
+                if any(p in txt for p in PATRONES_ACEPTAR):
+                    hay_aceptar = True
+            except Exception:
+                continue
+
+        if hay_aceptar:
+            resultado["banner_detectado"] = True
+
+        # Si hay botón de rechazar, hacemos clic, recargamos y medimos si aún saltan trackers
+        if boton_rechazar is not None:
+            try:
+                boton_rechazar.click(timeout=2500)
+                page.wait_for_timeout(1200)
+                trackers_post = {}
+
+                def capturar_post(req):
+                    u = req.url.lower()
+                    for patron, nombre, empresa, finalidad in TRACKERS_CONOCIDOS:
+                        if patron in u:
+                            clave = f"{nombre}|{u.split('?')[0]}"
+                            trackers_post[clave] = {"nombre": nombre, "empresa": empresa, "url": u.split("?")[0]}
+
+                page.on("request", capturar_post)
+                page.reload(timeout=12000, wait_until="domcontentloaded")
+                page.wait_for_timeout(2000)
+                resultado["trackers_tras_rechazar"] = list(trackers_post.values())
+                resultado["respeta_rechazo"] = (len(trackers_post) == 0)
+            except Exception:
+                pass
+    except Exception:
+        pass
+    return resultado
+
+def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
     trackers_dict = {}
     librerias = []
     cabeceras = {"hsts": False, "csp": False, "x_frame": False, "x_content_type": False}
@@ -362,6 +670,9 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
     host_final = dominio_ref
     dom_final = dominio_ref
     sede_en_portada = None
+    url_accesibilidad = None
+    tecnologia = None
+    prueba_cookies = None
 
     context = browser.new_context(ignore_https_errors=True)
     page = context.new_page()
@@ -403,17 +714,18 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
             host_final = parsed_final.netloc.lower().split(":")[0]
             dom_final = host_final[4:] if host_final.startswith("www.") else host_final
 
+        hdrs = {}
         if resp:
             hdrs = {k.lower(): v for k, v in resp.headers.items()}
             cabeceras["hsts"] = "strict-transport-security" in hdrs
             cabeceras["csp"] = "content-security-policy" in hdrs
             cabeceras["x_frame"] = "x-frame-options" in hdrs
             cabeceras["x_content_type"] = "x-content-type-options" in hdrs
-            for k in ("strict-transport-security", "content-security-policy", "x-frame-options", "x-content-type-options", "server"):
+            for k in ("strict-transport-security", "content-security-policy", "x-frame-options", "x-content-type-options", "server", "x-powered-by"):
                 if k in hdrs:
                     cabeceras_raw[k] = hdrs[k]
 
-        if buscar_sede:
+        if es_portada:
             enlaces = page.eval_on_selector_all(
                 "a[href]",
                 """els => els.map(e => ({
@@ -427,6 +739,11 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
                 }))"""
             )
             sede_en_portada = buscar_sede_en_enlaces(enlaces, dom_final)
+            url_accesibilidad = buscar_enlace_accesibilidad(enlaces, url_final)
+
+            html_dom = page.content()
+            meta_gen = page.evaluate("() => document.querySelector('meta[name=\"generator\"]')?.content || ''")
+            tecnologia = detectar_tecnologia_y_fugas(hdrs, html_dom, meta_gen)
 
         for c in context.cookies():
             cookies_detalladas.append(clasificar_cookie(c, dom_final))
@@ -440,6 +757,10 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
                 if ev:
                     librerias.append(ev)
 
+        # Prueba del botón "Rechazar cookies" solo en portada (después de capturar estado inicial)
+        if es_portada:
+            prueba_cookies = probar_banner_rechazo(page, trackers_dict)
+
         num_cabeceras = sum(cabeceras.values())
         estado_cab = "ok" if num_cabeceras == 4 else ("mejorable" if num_cabeceras >= 2 else "critico")
 
@@ -448,7 +769,8 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
             c["es_sesion"] and (not c["tiene_samesite"] or not c["tiene_secure"] or not c["tiene_httponly"])
             for c in set_cookies_raw.values()
         )
-        if trackers_dict or any("Tercero" in c["tipo"] for c in cookies_detalladas):
+        ignora_rechazo = bool(prueba_cookies and prueba_cookies.get("respeta_rechazo") is False)
+        if trackers_dict or ignora_rechazo or any("Tercero" in c["tipo"] for c in cookies_detalladas):
             estado_priv = "critico"
         elif cookies_invasivas or sesion_sin_flags:
             estado_priv = "mejorable"
@@ -467,6 +789,9 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
             "host_final": host_final,
             "dom_final": dom_final,
             "sede_en_portada": sede_en_portada,
+            "url_accesibilidad": url_accesibilidad,
+            "tecnologia": tecnologia,
+            "prueba_cookies": prueba_cookies,
             "cookies_previas": cookies_detalladas,
             "set_cookies_raw": list(set_cookies_raw.values()),
             "trackers": list(trackers_dict.values()),
@@ -481,8 +806,9 @@ def auditar_pagina_playwright(browser, url, dominio_ref, buscar_sede=False):
     except Exception as e:
         return {
             "url_final": url, "host_final": dominio_ref, "dom_final": dominio_ref,
-            "sede_en_portada": None, "cookies_previas": [], "set_cookies_raw": [],
-            "trackers": [], "librerias": [], "cabeceras": cabeceras, "cabeceras_raw": {},
+            "sede_en_portada": None, "url_accesibilidad": None, "tecnologia": None, "prueba_cookies": None,
+            "cookies_previas": [], "set_cookies_raw": [], "trackers": [], "librerias": [],
+            "cabeceras": cabeceras, "cabeceras_raw": {},
             "estado_cabeceras": "critico", "estado_privacidad": "critico", "estado_codigo": "critico",
             "accesible": False, "error": str(e)
         }
@@ -527,7 +853,7 @@ def auditar_sede(browser, dominio, municipio, url_en_portada=None):
             "origen": origen, "detectada": False, "ssl": None, "web": None, "estado": "mejorable"
         }
 
-    web_sede = auditar_pagina_playwright(browser, url_encontrada, host_encontrado, buscar_sede=False)
+    web_sede = auditar_pagina_playwright(browser, url_encontrada, host_encontrado, es_portada=False)
     host_sede_final = web_sede.get("host_final") or host_encontrado
     ssl_sede = auditar_ssl_con_redireccion(host_encontrado, host_sede_final)
 
@@ -578,6 +904,7 @@ def crear_snapshot(ayto):
         "sede_estado": ayto["sede"].get("estado", "mejorable"),
         "ssl_valido": ayto["ssl"].get("valido", False),
         "ssl_redireccion_mal": ayto["ssl"].get("redireccion_sin_certificado", False),
+        "tls_obsoletos": ayto["ssl"].get("tls_obsoletos", []),
         "acc": ayto["pagespeed"].get("accesibilidad")
     }
 
@@ -612,6 +939,9 @@ def detectar_cambios(prev, curr):
 
     if prev.get("ssl_redireccion_mal") and not curr.get("ssl_redireccion_mal") and curr["ssl_valido"]:
         cambios.append("Corrigió el certificado SSL en la redirección del dominio de entrada")
+
+    if prev.get("tls_obsoletos") and not curr.get("tls_obsoletos"):
+        cambios.append("Desactivó protocolos TLS obsoletos (1.0/1.1)")
 
     if not prev["sede_detectada"] and curr["sede_detectada"]:
         cambios.append("Sede Electrónica localizada y auditada")
@@ -690,35 +1020,51 @@ def actualizar_historico(resultados, ruta="historico_asturias.json"):
         json.dump(historico, f, indent=2, ensure_ascii=False)
     print(f"Histórico actualizado en {ruta} ({len(historico['eventos'])} eventos registrados).")
 
-def ejecutar_ranking():
-    descargar_geojson_asturias()
+def ejecutar_ranking(modo_prueba=False):
+    if not modo_prueba:
+        descargar_geojson_asturias()
+        lista_objetivo = CONCEJOS
+    else:
+        print("=== MODO PRUEBA RÁPIDA (4 concejos: Siero, Oviedo, Langreo y Castrillón) ===")
+        lista_objetivo = [c for c in CONCEJOS if c[0] in ("Siero", "Oviedo", "Langreo", "Castrillón")]
+
     resultados = []
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        for idx, (municipio, dominio) in enumerate(CONCEJOS, 1):
-            print(f"[{idx}/{len(CONCEJOS)}] Auditando {municipio} ({dominio})...")
+        for idx, (municipio, dominio) in enumerate(lista_objetivo, 1):
+            print(f"\n[{idx}/{len(lista_objetivo)}] Auditando {municipio} ({dominio})...")
 
-            # 1. Playwright primero para descubrir redirecciones (ej. ayto-castrillon.es -> castrillon.es o www.)
-            web_res = auditar_pagina_playwright(browser, f"https://{dominio}", dominio, buscar_sede=True)
+            # 1. Playwright primero (redirecciones, trackers, botón rechazar, CMS y enlaces)
+            web_res = auditar_pagina_playwright(browser, f"https://{dominio}", dominio, es_portada=True)
             host_final = web_res.get("host_final") or dominio
             dom_final = web_res.get("dom_final") or dominio
 
-            # 2. SSL sobre dominio de entrada y host final
+            # 2. SSL + protocolos TLS obsoletos (entrada y destino tras redirección)
             ssl_res = auditar_ssl_con_redireccion(dominio, host_final)
 
-            # 3. DNS sobre el dominio real (con respaldo al antiguo si el nuevo no tuviera correo)
+            # 3. DNS (SPF, DMARC y DNSSEC)
             dns_res = auditar_dns(dom_final)
             if dns_res["estado"] == "critico" and dom_final != dominio:
                 dns_alt = auditar_dns(dominio)
                 if dns_alt["estado"] != "critico":
                     dns_res = dns_alt
 
-            # 4. Sede y PageSpeed sobre la dirección real
+            # 4. Sede Electrónica, Declaración de Accesibilidad, security.txt y Proveedores
             sede_res = auditar_sede(browser, dom_final, municipio, web_res.get("sede_en_portada"))
-            ps_res = auditar_pagespeed(host_final)
+            acc_legal = auditar_declaracion_accesibilidad(web_res.get("url_accesibilidad"))
+            sec_txt = auditar_security_txt(host_final)
+            proveedores = auditar_proveedores_infra(dom_final, host_final, sede_res.get("plataforma"))
 
-            if ssl_res.get("redireccion_sin_certificado"):
-                print(f"    -> Redirección sin certificado detectada: {dominio} -> {host_final} (SSL real OK)")
+            # 5. Google PageSpeed (en modo prueba rápida puedes saltarlo si no hay API Key)
+            ps_res = auditar_pagespeed(host_final) if (not modo_prueba or PAGESPEED_API_KEY) else {"rendimiento": None, "accesibilidad": None, "estado": "sin_datos"}
+
+            # Resumen en vivo por terminal para que veas qué ha detectado cada prueba nueva
+            pc = web_res.get("prueba_cookies") or {}
+            tec = web_res.get("tecnologia") or {}
+            print(f"    -> TLS: {ssl_res.get('tls_version')} | Obsoletos: {ssl_res.get('tls_obsoletos') or 'Ninguno'} | DNSSEC: {'Sí' if dns_res.get('dnssec') else 'No'}")
+            print(f"    -> Cookies rechazo: botón={'Sí' if pc.get('tiene_boton_rechazar') else 'No'} | respeta={pc.get('respeta_rechazo')}")
+            print(f"    -> Accesibilidad RD 1112: {'OK' if acc_legal.get('http_ok') else 'No/Error'} (año: {acc_legal.get('anio_revision')}) | security.txt: {'Sí' if sec_txt.get('presente') else 'No'}")
+            print(f"    -> Tecnología: CMS={tec.get('cms')} | Servidor={tec.get('servidor_tipo')} | Fugas={len(tec.get('fugas_version') or [])} | DNS={proveedores.get('proveedor_dns')}")
 
             def pts(estado, maximo):
                 if estado == "ok": return maximo
@@ -748,17 +1094,25 @@ def ejecutar_ranking():
                 "ssl": ssl_res,
                 "web": web_res,
                 "sede": sede_res,
+                "accesibilidad_legal": acc_legal,
+                "security_txt": sec_txt,
+                "proveedores": proveedores,
                 "pagespeed": ps_res
             })
-            if USAR_PAGESPEED and not PAGESPEED_API_KEY:
+            if USAR_PAGESPEED and not PAGESPEED_API_KEY and not modo_prueba:
                 time.sleep(1.5)
         browser.close()
 
-    actualizar_historico(resultados)
-    resultados.sort(key=lambda x: x["score"], reverse=True)
-    with open("ranking_asturias.json", "w", encoding="utf-8") as f:
-        json.dump(resultados, f, indent=2, ensure_ascii=False)
-    print("\n¡Listo! ranking_asturias.json e historico_asturias.json actualizados.")
+    if modo_prueba:
+        with open("prueba_asturias.json", "w", encoding="utf-8") as f:
+            json.dump(resultados, f, indent=2, ensure_ascii=False)
+        print("\n¡Prueba terminada! Revisa prueba_asturias.json (tu ranking real no se ha tocado).")
+    else:
+        actualizar_historico(resultados)
+        resultados.sort(key=lambda x: x["score"], reverse=True)
+        with open("ranking_asturias.json", "w", encoding="utf-8") as f:
+            json.dump(resultados, f, indent=2, ensure_ascii=False)
+        print("\n¡Listo! ranking_asturias.json e historico_asturias.json actualizados.")
 
 if __name__ == "__main__":
-    ejecutar_ranking()
+    ejecutar_ranking(modo_prueba="--prueba" in sys.argv)
