@@ -133,6 +133,34 @@ export function generarHallazgos(ayto) {
     });
   }
 
+  if (dns.spf && (dns.politica_spf === '+all' || dns.politica_spf === '?all')) {
+    const esAbierto = dns.politica_spf === '+all';
+    lista.push({
+      id: esAbierto ? 'spf_abierto' : 'spf_neutro',
+      panel: 'correo',
+      dominioMostrado: domDns,
+      severidad: esAbierto ? 'alta' : 'media',
+      titulo: esAbierto
+        ? 'El registro SPF usa "+all" y autoriza a cualquier servidor de Internet'
+        : 'El registro SPF usa "?all" (política neutra que no bloquea suplantaciones)',
+      subtituloNorma: 'RFC 7208 / ENS · configuración insegura de SPF',
+      queEs: esAbierto
+        ? `El dominio ${domDns} publica un SPF terminado en "+all", lo que anula por completo la protección al declarar válidos a todos los servidores del mundo.`
+        : `El dominio ${domDns} publica un SPF terminado en "?all", que instruye a los servidores receptores a no penalizar envíos no autorizados.`,
+      porQueImporta: 'Permite que terceros envíen correos falsos suplantando la identidad del ayuntamiento superando la comprobación SPF.',
+      laNorma: 'Estándar RFC 7208 (SPF) y recomendaciones CCN-CERT del Esquema Nacional de Seguridad.',
+      pruebaTitulo: `Calificador "${dns.politica_spf}" detectado en el registro SPF de ${domDns}`,
+      pruebaContexto: `Consulta DNS TXT sobre ${domDns} el ${fecha}.`,
+      capturaLiteral: `TXT ${domDns} -> ${dns.spf}`,
+      compruebaloTu: `Ejecuta "dig +short TXT ${domDns}" y revisa el cierre del registro "v=spf1".`,
+      comoSeArregla: 'Sustituir el cierre actual por "-all" (estricto) o "~all" (transición) listando únicamente los servidores de correo autorizados.',
+      asiQuedaBien: 'Solo las IPs y plataformas declaradas en el SPF podrán enviar correos legítimos en nombre del concejo.',
+      dondeSeToca: `En la zona DNS del dominio ${domDns}.`,
+      esfuerzoPrioridad: esAbierto ? 'Prioridad crítica · Esfuerzo mínimo (cambiar un carácter en el DNS).' : 'Prioridad media · Esfuerzo bajo.',
+      loQueNoDice: 'No inspecciona firmas DKIM internas ni el correo entrante.'
+    });
+  }
+
   if (!dns.dmarc || dns.politica_dmarc === 'none') {
     const esAusente = !dns.dmarc;
     lista.push({

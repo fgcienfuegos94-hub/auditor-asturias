@@ -475,14 +475,16 @@ def auditar_dns(dominio):
     dnssec_activo = False
     try:
         for r in dns.resolver.resolve(dominio, "TXT"):
-            if "v=spf1" in r.to_text():
-                spf = r.to_text().strip('"')
+            txt = "".join(s.decode("utf-8", errors="ignore") for s in r.strings)
+            if "v=spf1" in txt.lower():
+                spf = txt.strip()
     except Exception:
         pass
     try:
         for r in dns.resolver.resolve(f"_dmarc.{dominio}", "TXT"):
-            if "v=DMARC1" in r.to_text():
-                dmarc = r.to_text().strip('"')
+            txt = "".join(s.decode("utf-8", errors="ignore") for s in r.strings)
+            if "v=dmarc1" in txt.lower():
+                dmarc = txt.strip()
     except Exception:
         pass
     try:
@@ -491,20 +493,34 @@ def auditar_dns(dominio):
     except Exception:
         dnssec_activo = False
 
+    politica_spf = "ninguna"
+    if spf:
+        if re.search(r"(?<!\S)\+all(?=\s|$)", spf): politica_spf = "+all"
+        elif re.search(r"(?<!\S)-all(?=\s|$)", spf): politica_spf = "-all"
+        elif re.search(r"(?<!\S)~all(?=\s|$)", spf): politica_spf = "~all"
+        elif re.search(r"(?<!\S)\?all(?=\s|$)", spf): politica_spf = "?all"
+        elif "redirect=" in spf.lower(): politica_spf = "redirect"
+        else: politica_spf = "sin_all"
+
     politica_dmarc = "ninguna"
     if dmarc:
-        if "p=reject" in dmarc: politica_dmarc = "reject"
-        elif "p=quarantine" in dmarc: politica_dmarc = "quarantine"
-        elif "p=none" in dmarc: politica_dmarc = "none"
-    if spf and politica_dmarc in ("reject", "quarantine"):
+        if "p=reject" in dmarc.lower(): politica_dmarc = "reject"
+        elif "p=quarantine" in dmarc.lower(): politica_dmarc = "quarantine"
+        elif "p=none" in dmarc.lower(): politica_dmarc = "none"
+
+    if politica_spf == "+all":
+        estado = "critico"
+    elif spf and politica_spf in ("-all", "~all", "redirect") and politica_dmarc in ("reject", "quarantine"):
         estado = "ok"
     elif spf or dmarc:
         estado = "mejorable"
     else:
         estado = "critico"
+
     return {
         "dominio_auditado": dominio,
         "spf": spf,
+        "politica_spf": politica_spf,
         "dmarc": dmarc,
         "politica_dmarc": politica_dmarc,
         "dnssec": dnssec_activo,
@@ -715,15 +731,31 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
             dom_final = host_final[4:] if host_final.startswith("www.") else host_final
 
         hdrs = {}
+        meta_csp = ""
+        try:
+            meta_csp = page.evaluate("""() => {
+                const m = Array.from(document.querySelectorAll('meta[http-equiv]'))
+                    .find(el => (el.getAttribute('http-equiv') || '').toLowerCase() === 'content-security-policy');
+                return m ? (m.getAttribute('content') || '').trim() : '';
+            }""")
+        except Exception:
+            meta_csp = ""
+
         if resp:
             hdrs = {k.lower(): v for k, v in resp.headers.items()}
+            csp_http = hdrs.get("content-security-policy", "")
+            tiene_frame_ancestors = "frame-ancestors" in csp_http.lower()
             cabeceras["hsts"] = "strict-transport-security" in hdrs
-            cabeceras["csp"] = "content-security-policy" in hdrs
-            cabeceras["x_frame"] = "x-frame-options" in hdrs
+            cabeceras["csp"] = bool(csp_http) or bool(meta_csp)
+            cabeceras["x_frame"] = ("x-frame-options" in hdrs) or tiene_frame_ancestors
             cabeceras["x_content_type"] = "x-content-type-options" in hdrs
             for k in ("strict-transport-security", "content-security-policy", "x-frame-options", "x-content-type-options", "server", "x-powered-by"):
                 if k in hdrs:
                     cabeceras_raw[k] = hdrs[k]
+            if meta_csp and not csp_http:
+                cabeceras_raw["meta-content-security-policy"] = meta_csp
+            if tiene_frame_ancestors and "x-frame-options" not in hdrs:
+                cabeceras_raw["anti-clickjacking"] = "Protegido vía CSP (frame-ancestors)"
 
         if es_portada:
             enlaces = page.eval_on_selector_all(
@@ -1072,11 +1104,19 @@ def ejecutar_ranking(modo_prueba=False):
                 if estado == "sin_datos": return maximo
                 return 0
 
+            cab = web_res.get("cabeceras", {})
+            pts_cab = (
+                (4 if cab.get("hsts") else 0) +
+                (4 if cab.get("csp") else 0) +
+                (4 if cab.get("x_frame") else 0) +
+                (3 if cab.get("x_content_type") else 0)
+            ) if web_res.get("accesible") else 0
+
             score = (
                 pts(dns_res["estado"], 20) +
                 pts(ssl_res["estado"], 15) +
                 pts(web_res["estado_privacidad"], 20) +
-                pts(web_res["estado_cabeceras"], 15) +
+                pts_cab +
                 pts(web_res["estado_codigo"], 10) +
                 pts(sede_res["estado"], 10) +
                 pts(ps_res["estado"], 10)
