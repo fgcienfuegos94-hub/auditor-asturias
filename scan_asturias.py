@@ -23,18 +23,18 @@ CONCEJOS = [
     ("Caravia", "caravia.es"), ("Carreño", "ayto-carreno.es"), ("Caso", "ayto-caso.es"),
     ("Castrillón", "ayto-castrillon.es"), ("Castropol", "castropol.es"), ("Coaña", "ayuntamientodecoana.com"),
     ("Colunga", "colunga.es"), ("Corvera de Asturias", "corvera.es"), ("Cudillero", "cudillero.es"),
-    ("Degaña", "degana.es"), ("El Franco", "elfranco.es"), ("Gijón", "gijon.es"),
+    ("Degaña", "degania.org"), ("El Franco", "elfranco.es"), ("Gijón", "gijon.es"),
     ("Gozón", "ayto-gozon.org"), ("Grado", "ayto-grado.es"), ("Grandas de Salime", "grandasdesalime.es"),
-    ("Ibias", "ibias.es"), ("Illano", "illano.es"), ("Illas", "illas.es"),
+    ("Ibias", "ibias.es"), ("Illano", "illano.es"), ("Illas", "ayto-illas.es"),
     ("Langreo", "langreo.as"), ("Las Regueras", "lasregueras.es"), ("Laviana", "ayto-laviana.es"),
     ("Lena", "aytolena.es"), ("Llanera", "llanera.es"), ("Llanes", "ayuntamientodellanes.com"),
     ("Mieres", "mieres.es"), ("Morcín", "morcin.es"), ("Muros de Nalón", "murosdenalon.es"),
     ("Nava", "ayto-nava.es"), ("Navia", "ayto-navia.es"), ("Noreña", "aytonorena.es"),
     ("Onís", "onis.es"), ("Oviedo", "oviedo.es"), ("Parres", "ayto-parres.es"),
-    ("Peñamellera Alta", "aytopenamelleraalta.es"), ("Peñamellera Baja", "aytopbaja.es"), ("Pesoz", "pesoz.es"),
+    ("Peñamellera Alta", "aytopenamelleraalta.es"), ("Peñamellera Baja", "aytopbpanes.es"), ("Pesoz", "pesoz.es"),
     ("Piloña", "ayto-pilona.es"), ("Ponga", "ponga.es"), ("Pravia", "pravia.es"),
     ("Proaza", "proaza.es"), ("Quirós", "quiros.es"), ("Ribadedeva", "ribadedeva.es"),
-    ("Ribadesella", "ayto-ribadesella.es"), ("Ribera de Arriba", "ayto-riberadearriba.es"), ("Riosa", "ayuntamientoderiosa.com"),
+    ("Ribadesella", "ayto-ribadesella.es"), ("Ribera de Arriba", "ayto-riberadearriba.es"), ("Riosa", "ayuntamientoriosa.com"),
     ("Salas", "ayto-salas.es"), ("San Martín de Oscos", "sanmartindeoscos.es"), ("San Martín del Rey Aurelio", "smra.org"),
     ("San Tirso de Abres", "santirsodeabres.es"), ("Santa Eulalia de Oscos", "santaeulaliadeoscos.es"), ("Santo Adriano", "santoadriano.org"),
     ("Sariego", "sariego.org"), ("Siero", "ayto-siero.es"), ("Sobrescobio", "ayto-sobrescobio.es"),
@@ -818,7 +818,7 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
     tecnologia = None
     prueba_cookies = None
 
-    context = browser.new_context(ignore_https_errors=True)
+    context = browser.new_context(ignore_https_errors=True, user_agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
     page = context.new_page()
 
     def capturar_peticion(req):
@@ -850,7 +850,32 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
     page.on("response", capturar_respuesta)
 
     try:
-        resp = page.goto(url, timeout=15000, wait_until="domcontentloaded")
+        parsed_in = urlparse(url)
+        host_in = parsed_in.netloc.lower()
+        sufijo_in = (parsed_in.path or "/") + (f"?{parsed_in.query}" if parsed_in.query else "")
+        candidatas = [url]
+        if parsed_in.scheme == "https" and host_in and not host_in.startswith("www.") and host_in.count(".") == 1:
+            candidatas.extend([
+                f"https://www.{host_in}{sufijo_in}",
+                f"http://{host_in}{sufijo_in}",
+                f"http://www.{host_in}{sufijo_in}",
+            ])
+        elif parsed_in.scheme == "https" and host_in:
+            candidatas.append(f"http://{host_in}{sufijo_in}")
+
+        resp = None
+        ultimo_error = None
+        for idx_u, url_try in enumerate(candidatas):
+            try:
+                t_ms = 12000 if idx_u == 0 else 18000
+                resp = page.goto(url_try, timeout=t_ms, wait_until="domcontentloaded")
+                if resp is not None and resp.status < 500:
+                    break
+            except Exception as err_try:
+                ultimo_error = err_try
+                resp = None
+        if resp is None and ultimo_error is not None:
+            raise ultimo_error
         page.wait_for_timeout(2500)
         url_final = page.url
         parsed_final = urlparse(url_final)

@@ -38,5 +38,4 @@ jobs:
           git config user.name "Auditor Municipal Bot"
           git config user.email "bot@users.noreply.github.com"
           git add -A ranking_asturias.json historico_asturias.json web-auditor/public/
-          git diff --staged --quiet || git commit -m "Actualizar ranking semanal e histórico de Asturias"
-          git push
+          git diff --staged --quiet || (git commit -m "Actualizar ranking semanal e histórico de Asturias" && git pull --rebase origin main && git push origin main)
