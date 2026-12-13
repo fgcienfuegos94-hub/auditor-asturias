@@ -1,23 +1,23 @@
 {
-  "ultima_actualizacion": "2026-12-13 12:34",
+  "ultima_actualizacion": "2026-12-13 19:51",
   "concejos": {
     "allande.es": {
       "municipio": "Allande",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -42,29 +42,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "aller.es": {
       "municipio": "Aller",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -89,29 +96,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 5,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "amieva.es": {
       "municipio": "Amieva",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -136,9 +150,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 5,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -192,20 +213,20 @@
     "belmontedemiranda.es": {
       "municipio": "Belmonte de Miranda",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -230,16 +251,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "bimenes.es": {
       "municipio": "Bimenes",
       "ultimo_snapshot": {
-        "score": 48,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 2,
@@ -250,7 +278,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
@@ -281,10 +309,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 48,
-          "delta": -5,
+          "score": 53,
+          "delta": 5,
           "cambios": [
-            "Empeoró el estado técnico de la Sede Electrónica"
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -292,20 +320,20 @@
     "boal.es": {
       "municipio": "Boal",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -330,29 +358,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "cabrales.es": {
       "municipio": "Cabrales",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -377,29 +412,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 5,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "cabranes.es": {
       "municipio": "Cabranes",
       "ultimo_snapshot": {
-        "score": 20,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -424,9 +466,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 33,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
@@ -541,20 +590,20 @@
     "cangasdeonis.es": {
       "municipio": "Cangas de Onís",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -581,16 +630,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "caravia.es": {
       "municipio": "Caravia",
       "ultimo_snapshot": {
-        "score": 55,
+        "score": 50,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -600,8 +656,8 @@
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
+        "sede_detectada": true,
+        "sede_estado": "critico",
         "ssl_valido": false,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -628,8 +684,8 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 55,
-          "delta": 5,
+          "score": 50,
+          "delta": -5,
           "cambios": [
             "Sede Electrónica localizada y auditada"
           ]
@@ -749,7 +805,7 @@
         "score": 67,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 3,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": true,
           "csp": true,
@@ -789,7 +845,7 @@
           "score": 67,
           "delta": 0,
           "cambios": [
-            "Aparecieron 1 nuevo(s) rastreador(es) sin consentimiento"
+            "Eliminó 1 rastreador(es) previos al consentimiento"
           ]
         }
       ]
@@ -797,20 +853,20 @@
     "castropol.es": {
       "municipio": "Castropol",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -835,16 +891,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "ayuntamientodecoana.com": {
       "municipio": "Coaña",
       "ultimo_snapshot": {
-        "score": 40,
+        "score": 35,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 2,
@@ -854,8 +917,8 @@
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
+        "sede_detectada": true,
+        "sede_estado": "critico",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -884,10 +947,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 40,
-          "delta": 5,
+          "score": 35,
+          "delta": -5,
           "cambios": [
-            "Eliminó 1 rastreador(es) previos al consentimiento"
+            "Sede Electrónica localizada y auditada"
           ]
         }
       ]
@@ -895,20 +958,20 @@
     "colunga.es": {
       "municipio": "Colunga",
       "ultimo_snapshot": {
-        "score": 20,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -933,9 +996,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 33,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
@@ -995,20 +1065,20 @@
     "cudillero.es": {
       "municipio": "Cudillero",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1033,9 +1103,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -1148,7 +1225,7 @@
     "gijon.es": {
       "municipio": "Gijón",
       "ultimo_snapshot": {
-        "score": 37,
+        "score": 45,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 3,
@@ -1161,7 +1238,7 @@
         "sede_detectada": true,
         "sede_estado": "critico",
         "ssl_valido": true,
-        "ssl_redireccion_mal": true,
+        "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1189,10 +1266,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 37,
-          "delta": 2,
+          "score": 45,
+          "delta": 8,
           "cambios": [
-            "Aparecieron 3 nuevo(s) rastreador(es) sin consentimiento"
+            "Corrigió el certificado SSL en la redirección del dominio de entrada"
           ]
         }
       ]
@@ -1200,20 +1277,20 @@
     "ayto-gozon.org": {
       "municipio": "Gozón",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1238,29 +1315,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "ayto-grado.es": {
       "municipio": "Grado",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1285,16 +1369,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "grandasdesalime.es": {
       "municipio": "Grandas de Salime",
       "ultimo_snapshot": {
-        "score": 55,
+        "score": 60,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -1305,7 +1396,7 @@
           "x_content_type": false
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -1332,10 +1423,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 55,
-          "delta": -5,
+          "score": 60,
+          "delta": 5,
           "cambios": [
-            "Empeoró el estado técnico de la Sede Electrónica"
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -1343,20 +1434,20 @@
     "ibias.es": {
       "municipio": "Ibias",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1381,29 +1472,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "illano.es": {
       "municipio": "Illano",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1428,9 +1526,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -1484,20 +1589,20 @@
     "langreo.as": {
       "municipio": "Langreo",
       "ultimo_snapshot": {
-        "score": 15,
-        "dns_estado": "critico",
+        "score": 52,
+        "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 5,
         "cabeceras": {
           "hsts": false,
           "csp": false,
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1522,66 +1627,24 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 15,
-          "delta": 0,
-          "cambios": []
+          "score": 52,
+          "delta": 37,
+          "cambios": [
+            "Mejoró la protección del correo electrónico (SPF/DMARC)",
+            "Aparecieron 5 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "lasregueras.es": {
       "municipio": "Las Regueras",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
-        "cabeceras": {
-          "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
-        },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
-        "tls_obsoletos": [],
-        "acc": null
-      },
-      "puntos": [
-        {
-          "fecha": "2026-12-03",
-          "score": 30,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-06",
-          "score": 30,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-12",
-          "score": 30,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 5,
-          "cambios": []
-        }
-      ]
-    },
-    "ayto-laviana.es": {
-      "municipio": "Laviana",
-      "ultimo_snapshot": {
-        "score": 68,
-        "dns_estado": "ok",
-        "priv_estado": "mejorable",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
           "csp": true,
@@ -1589,7 +1652,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
@@ -1616,13 +1679,64 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 68,
-          "delta": 38,
+          "score": 63,
+          "delta": 28,
           "cambios": [
             "Activó la cabecera defensiva CSP",
             "Activó la cabecera defensiva X-Frame-Options",
             "Activó la cabecera defensiva X-Content-Type-Options",
-            "Restableció un certificado HTTPS válido"
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
+        }
+      ]
+    },
+    "ayto-laviana.es": {
+      "municipio": "Laviana",
+      "ultimo_snapshot": {
+        "score": 73,
+        "dns_estado": "ok",
+        "priv_estado": "mejorable",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
+        "tls_obsoletos": [],
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-12",
+          "score": 30,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-13",
+          "score": 73,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -1630,20 +1744,20 @@
     "aytolena.es": {
       "municipio": "Lena",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 63,
         "dns_estado": "mejorable",
-        "priv_estado": "critico",
+        "priv_estado": "mejorable",
         "n_trackers": 0,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -1668,9 +1782,15 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 63,
+          "delta": 38,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -1730,7 +1850,7 @@
     "ayuntamientodellanes.com": {
       "municipio": "Llanes",
       "ultimo_snapshot": {
-        "score": 48,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 4,
@@ -1741,7 +1861,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
@@ -1768,14 +1888,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 48,
-          "delta": 28,
+          "score": 53,
+          "delta": 5,
           "cambios": [
-            "Activó la cabecera defensiva CSP",
-            "Activó la cabecera defensiva X-Frame-Options",
-            "Activó la cabecera defensiva X-Content-Type-Options",
-            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
-            "Restableció un certificado HTTPS válido"
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -1833,148 +1949,7 @@
     "morcin.es": {
       "municipio": "Morcín",
       "ultimo_snapshot": {
-        "score": 25,
-        "dns_estado": "mejorable",
-        "priv_estado": "critico",
-        "n_trackers": 0,
-        "cabeceras": {
-          "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
-        },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
-        "tls_obsoletos": [],
-        "acc": null
-      },
-      "puntos": [
-        {
-          "fecha": "2026-12-03",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-06",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-12",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
-        }
-      ]
-    },
-    "murosdenalon.es": {
-      "municipio": "Muros de Nalón",
-      "ultimo_snapshot": {
-        "score": 25,
-        "dns_estado": "mejorable",
-        "priv_estado": "critico",
-        "n_trackers": 0,
-        "cabeceras": {
-          "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
-        },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
-        "tls_obsoletos": [],
-        "acc": null
-      },
-      "puntos": [
-        {
-          "fecha": "2026-12-03",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-06",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-12",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
-        }
-      ]
-    },
-    "ayto-nava.es": {
-      "municipio": "Nava",
-      "ultimo_snapshot": {
-        "score": 20,
-        "dns_estado": "mejorable",
-        "priv_estado": "critico",
-        "n_trackers": 0,
-        "cabeceras": {
-          "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
-        },
-        "sede_detectada": true,
-        "sede_estado": "critico",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
-        "tls_obsoletos": [],
-        "acc": null
-      },
-      "puntos": [
-        {
-          "fecha": "2026-12-03",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-06",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-12",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-13",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        }
-      ]
-    },
-    "ayto-navia.es": {
-      "municipio": "Navia",
-      "ultimo_snapshot": {
-        "score": 58,
+        "score": 63,
         "dns_estado": "mejorable",
         "priv_estado": "mejorable",
         "n_trackers": 0,
@@ -1985,7 +1960,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
@@ -2012,13 +1987,171 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 58,
+          "score": 63,
           "delta": 38,
           "cambios": [
             "Activó la cabecera defensiva CSP",
             "Activó la cabecera defensiva X-Frame-Options",
             "Activó la cabecera defensiva X-Content-Type-Options",
-            "Restableció un certificado HTTPS válido"
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
+        }
+      ]
+    },
+    "murosdenalon.es": {
+      "municipio": "Muros de Nalón",
+      "ultimo_snapshot": {
+        "score": 53,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 4,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
+        "tls_obsoletos": [],
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-12",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-13",
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
+        }
+      ]
+    },
+    "ayto-nava.es": {
+      "municipio": "Nava",
+      "ultimo_snapshot": {
+        "score": 53,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 2,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
+        "tls_obsoletos": [],
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-12",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-13",
+          "score": 53,
+          "delta": 33,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
+        }
+      ]
+    },
+    "ayto-navia.es": {
+      "municipio": "Navia",
+      "ultimo_snapshot": {
+        "score": 63,
+        "dns_estado": "mejorable",
+        "priv_estado": "mejorable",
+        "n_trackers": 0,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
+        "tls_obsoletos": [],
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-12",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-13",
+          "score": 63,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -2075,20 +2208,20 @@
     "onis.es": {
       "municipio": "Onís",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2113,24 +2246,31 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "oviedo.es": {
       "municipio": "Oviedo",
       "ultimo_snapshot": {
-        "score": 65,
+        "score": 66,
         "dns_estado": "ok",
-        "priv_estado": "mejorable",
-        "n_trackers": 0,
+        "priv_estado": "critico",
+        "n_trackers": 5,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
         "sede_detectada": true,
         "sede_estado": "critico",
@@ -2160,9 +2300,14 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 65,
-          "delta": 0,
-          "cambios": []
+          "score": 66,
+          "delta": 1,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 5 nuevo(s) rastreador(es) sin consentimiento"
+          ]
         }
       ]
     },
@@ -2218,20 +2363,20 @@
     "aytopenamelleraalta.es": {
       "municipio": "Peñamellera Alta",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2256,9 +2401,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 5,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -2312,7 +2464,7 @@
     "pesoz.es": {
       "municipio": "Pesoz",
       "ultimo_snapshot": {
-        "score": 55,
+        "score": 60,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -2323,7 +2475,7 @@
           "x_content_type": false
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -2350,10 +2502,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 55,
-          "delta": -5,
+          "score": 60,
+          "delta": 5,
           "cambios": [
-            "Empeoró el estado técnico de la Sede Electrónica"
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -2361,101 +2513,7 @@
     "ayto-pilona.es": {
       "municipio": "Piloña",
       "ultimo_snapshot": {
-        "score": 25,
-        "dns_estado": "mejorable",
-        "priv_estado": "critico",
-        "n_trackers": 0,
-        "cabeceras": {
-          "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
-        },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
-        "tls_obsoletos": [],
-        "acc": null
-      },
-      "puntos": [
-        {
-          "fecha": "2026-12-03",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-06",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-12",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
-        }
-      ]
-    },
-    "ponga.es": {
-      "municipio": "Ponga",
-      "ultimo_snapshot": {
-        "score": 25,
-        "dns_estado": "mejorable",
-        "priv_estado": "critico",
-        "n_trackers": 0,
-        "cabeceras": {
-          "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
-        },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
-        "tls_obsoletos": [],
-        "acc": null
-      },
-      "puntos": [
-        {
-          "fecha": "2026-12-03",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-06",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-12",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
-        },
-        {
-          "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
-        }
-      ]
-    },
-    "pravia.es": {
-      "municipio": "Pravia",
-      "ultimo_snapshot": {
-        "score": 56,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 4,
@@ -2466,7 +2524,115 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
+        "tls_obsoletos": [],
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-12",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-13",
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
+        }
+      ]
+    },
+    "ponga.es": {
+      "municipio": "Ponga",
+      "ultimo_snapshot": {
+        "score": 53,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 4,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
+        "tls_obsoletos": [],
+        "acc": null
+      },
+      "puntos": [
+        {
+          "fecha": "2026-12-03",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-06",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-12",
+          "score": 20,
+          "delta": 0,
+          "cambios": []
+        },
+        {
+          "fecha": "2026-12-13",
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
+        }
+      ]
+    },
+    "pravia.es": {
+      "municipio": "Pravia",
+      "ultimo_snapshot": {
+        "score": 61,
+        "dns_estado": "mejorable",
+        "priv_estado": "critico",
+        "n_trackers": 4,
+        "cabeceras": {
+          "hsts": false,
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
+        },
+        "sede_detectada": true,
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -2495,29 +2661,31 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 56,
-          "delta": 0,
-          "cambios": []
+          "score": 61,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
     "proaza.es": {
       "municipio": "Proaza",
       "ultimo_snapshot": {
-        "score": 15,
+        "score": 43,
         "dns_estado": "critico",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2545,9 +2713,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 15,
-          "delta": 5,
-          "cambios": []
+          "score": 43,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -2610,20 +2785,20 @@
     "ribadedeva.es": {
       "municipio": "Ribadedeva",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2650,29 +2825,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "ayto-ribadesella.es": {
       "municipio": "Ribadesella",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2699,9 +2881,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -2813,20 +3002,20 @@
     "ayto-salas.es": {
       "municipio": "Salas",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 63,
         "dns_estado": "mejorable",
-        "priv_estado": "critico",
+        "priv_estado": "mejorable",
         "n_trackers": 0,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2853,29 +3042,35 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 63,
+          "delta": 38,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "sanmartindeoscos.es": {
       "municipio": "San Martín de Oscos",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2902,29 +3097,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 0,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "smra.org": {
       "municipio": "San Martín del Rey Aurelio",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -2951,29 +3153,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "santirsodeabres.es": {
       "municipio": "San Tirso de Abres",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3000,29 +3209,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "santaeulaliadeoscos.es": {
       "municipio": "Santa Eulalia de Oscos",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3049,16 +3265,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 5,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "santoadriano.org": {
       "municipio": "Santo Adriano",
       "ultimo_snapshot": {
-        "score": 55,
+        "score": 57,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -3068,10 +3291,10 @@
           "x_frame": false,
           "x_content_type": false
         },
-        "sede_detectada": false,
-        "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "sede_detectada": true,
+        "sede_estado": "critico",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3096,29 +3319,32 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 55,
-          "delta": 0,
-          "cambios": []
+          "score": 57,
+          "delta": 2,
+          "cambios": [
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "sariego.org": {
       "municipio": "Sariego",
       "ultimo_snapshot": {
-        "score": 20,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3143,16 +3369,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 33,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
     "ayto-siero.es": {
       "municipio": "Siero",
       "ultimo_snapshot": {
-        "score": 60,
+        "score": 65,
         "dns_estado": "ok",
         "priv_estado": "critico",
         "n_trackers": 3,
@@ -3163,7 +3396,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -3190,29 +3423,31 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 60,
-          "delta": 0,
-          "cambios": []
+          "score": 65,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
     "ayto-sobrescobio.es": {
       "municipio": "Sobrescobio",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 73,
         "dns_estado": "ok",
-        "priv_estado": "critico",
+        "priv_estado": "mejorable",
         "n_trackers": 0,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3237,9 +3472,15 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 0,
-          "cambios": []
+          "score": 73,
+          "delta": 38,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -3358,7 +3599,7 @@
     "tapiadecasariego.es": {
       "municipio": "Tapia de Casariego",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 40,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 3,
@@ -3369,7 +3610,7 @@
           "x_content_type": false
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -3399,29 +3640,31 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 0,
-          "cambios": []
+          "score": 40,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
     "taramundi.es": {
       "municipio": "Taramundi",
       "ultimo_snapshot": {
-        "score": 15,
+        "score": 43,
         "dns_estado": "critico",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3446,29 +3689,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 15,
-          "delta": 0,
-          "cambios": []
+          "score": 43,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "aytoteverga.org": {
       "municipio": "Teverga",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3493,29 +3743,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 0,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "tineo.es": {
       "municipio": "Tineo",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3540,29 +3797,36 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "valdes.es": {
       "municipio": "Valdés",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3587,9 +3851,16 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
@@ -3650,7 +3921,7 @@
     "villanuevadeoscos.es": {
       "municipio": "Villanueva de Oscos",
       "ultimo_snapshot": {
-        "score": 48,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
         "n_trackers": 4,
@@ -3661,7 +3932,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
@@ -3688,15 +3959,10 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 48,
-          "delta": 23,
+          "score": 53,
+          "delta": 5,
           "cambios": [
-            "Activó la cabecera defensiva CSP",
-            "Activó la cabecera defensiva X-Frame-Options",
-            "Activó la cabecera defensiva X-Content-Type-Options",
-            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
-            "Restableció un certificado HTTPS válido",
-            "Sede Electrónica localizada y auditada"
+            "Mejoró el estado técnico de la Sede Electrónica"
           ]
         }
       ]
@@ -3704,20 +3970,20 @@
     "villaviciosa.es": {
       "municipio": "Villaviciosa",
       "ultimo_snapshot": {
-        "score": 20,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "sede_estado": "mejorable",
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
@@ -3742,16 +4008,23 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 20,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 33,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
     "villayon.es": {
       "municipio": "Villayón",
       "ultimo_snapshot": {
-        "score": 55,
+        "score": 60,
         "dns_estado": "mejorable",
         "priv_estado": "ok",
         "n_trackers": 0,
@@ -3762,7 +4035,7 @@
           "x_content_type": false
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": false,
         "tls_obsoletos": [],
@@ -3789,9 +4062,11 @@
         },
         {
           "fecha": "2026-12-13",
-          "score": 55,
-          "delta": 0,
-          "cambios": []
+          "score": 60,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     },
@@ -3852,94 +4127,115 @@
     "degania.org": {
       "municipio": "Degaña",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "ayto-illas.es": {
       "municipio": "Illas",
       "ultimo_snapshot": {
-        "score": 25,
+        "score": 53,
         "dns_estado": "mejorable",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 4,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-13",
-          "score": 25,
-          "delta": 0,
-          "cambios": []
+          "score": 53,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "aytopbpanes.es": {
       "municipio": "Peñamellera Baja",
       "ultimo_snapshot": {
-        "score": 35,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
-        "n_trackers": 0,
+        "n_trackers": 2,
         "cabeceras": {
           "hsts": false,
-          "csp": false,
-          "x_frame": false,
-          "x_content_type": false
+          "csp": true,
+          "x_frame": true,
+          "x_content_type": true
         },
-        "sede_detectada": false,
+        "sede_detectada": true,
         "sede_estado": "mejorable",
-        "ssl_valido": false,
-        "ssl_redireccion_mal": false,
+        "ssl_valido": true,
+        "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
         "acc": null
       },
       "puntos": [
         {
           "fecha": "2026-12-13",
-          "score": 35,
-          "delta": 0,
-          "cambios": []
+          "score": 63,
+          "delta": 28,
+          "cambios": [
+            "Activó la cabecera defensiva CSP",
+            "Activó la cabecera defensiva X-Frame-Options",
+            "Activó la cabecera defensiva X-Content-Type-Options",
+            "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+            "Restableció un certificado HTTPS válido",
+            "Sede Electrónica localizada y auditada"
+          ]
         }
       ]
     },
     "ayuntamientoriosa.com": {
       "municipio": "Riosa",
       "ultimo_snapshot": {
-        "score": 58,
+        "score": 63,
         "dns_estado": "ok",
         "priv_estado": "critico",
         "n_trackers": 4,
@@ -3950,7 +4246,7 @@
           "x_content_type": true
         },
         "sede_detectada": true,
-        "sede_estado": "critico",
+        "sede_estado": "mejorable",
         "ssl_valido": true,
         "ssl_redireccion_mal": true,
         "tls_obsoletos": [],
@@ -3959,14 +4255,900 @@
       "puntos": [
         {
           "fecha": "2026-12-13",
-          "score": 58,
-          "delta": 0,
-          "cambios": []
+          "score": 63,
+          "delta": 5,
+          "cambios": [
+            "Mejoró el estado técnico de la Sede Electrónica"
+          ]
         }
       ]
     }
   },
   "eventos": [
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Villayón",
+      "dominio": "villayon.es",
+      "score_anterior": 55,
+      "score_nuevo": 60,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Villaviciosa",
+      "dominio": "villaviciosa.es",
+      "score_anterior": 20,
+      "score_nuevo": 53,
+      "delta": 33,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Villanueva de Oscos",
+      "dominio": "villanuevadeoscos.es",
+      "score_anterior": 48,
+      "score_nuevo": 53,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Valdés",
+      "dominio": "valdes.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Tineo",
+      "dominio": "tineo.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Teverga",
+      "dominio": "aytoteverga.org",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Taramundi",
+      "dominio": "taramundi.es",
+      "score_anterior": 15,
+      "score_nuevo": 43,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Tapia de Casariego",
+      "dominio": "tapiadecasariego.es",
+      "score_anterior": 35,
+      "score_nuevo": 40,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Sobrescobio",
+      "dominio": "ayto-sobrescobio.es",
+      "score_anterior": 35,
+      "score_nuevo": 73,
+      "delta": 38,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Siero",
+      "dominio": "ayto-siero.es",
+      "score_anterior": 60,
+      "score_nuevo": 65,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Sariego",
+      "dominio": "sariego.org",
+      "score_anterior": 20,
+      "score_nuevo": 53,
+      "delta": 33,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Santo Adriano",
+      "dominio": "santoadriano.org",
+      "score_anterior": 55,
+      "score_nuevo": 57,
+      "delta": 2,
+      "cambios": [
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Santa Eulalia de Oscos",
+      "dominio": "santaeulaliadeoscos.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "San Tirso de Abres",
+      "dominio": "santirsodeabres.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "San Martín del Rey Aurelio",
+      "dominio": "smra.org",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "San Martín de Oscos",
+      "dominio": "sanmartindeoscos.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Salas",
+      "dominio": "ayto-salas.es",
+      "score_anterior": 25,
+      "score_nuevo": 63,
+      "delta": 38,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Riosa",
+      "dominio": "ayuntamientoriosa.com",
+      "score_anterior": 58,
+      "score_nuevo": 63,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Ribadesella",
+      "dominio": "ayto-ribadesella.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Ribadedeva",
+      "dominio": "ribadedeva.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Proaza",
+      "dominio": "proaza.es",
+      "score_anterior": 15,
+      "score_nuevo": 43,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Pravia",
+      "dominio": "pravia.es",
+      "score_anterior": 56,
+      "score_nuevo": 61,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Ponga",
+      "dominio": "ponga.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Piloña",
+      "dominio": "ayto-pilona.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Pesoz",
+      "dominio": "pesoz.es",
+      "score_anterior": 55,
+      "score_nuevo": 60,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Peñamellera Baja",
+      "dominio": "aytopbpanes.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Peñamellera Alta",
+      "dominio": "aytopenamelleraalta.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Oviedo",
+      "dominio": "oviedo.es",
+      "score_anterior": 65,
+      "score_nuevo": 66,
+      "delta": 1,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 5 nuevo(s) rastreador(es) sin consentimiento"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Onís",
+      "dominio": "onis.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Navia",
+      "dominio": "ayto-navia.es",
+      "score_anterior": 58,
+      "score_nuevo": 63,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Nava",
+      "dominio": "ayto-nava.es",
+      "score_anterior": 20,
+      "score_nuevo": 53,
+      "delta": 33,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Muros de Nalón",
+      "dominio": "murosdenalon.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Morcín",
+      "dominio": "morcin.es",
+      "score_anterior": 25,
+      "score_nuevo": 63,
+      "delta": 38,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Llanes",
+      "dominio": "ayuntamientodellanes.com",
+      "score_anterior": 48,
+      "score_nuevo": 53,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Lena",
+      "dominio": "aytolena.es",
+      "score_anterior": 25,
+      "score_nuevo": 63,
+      "delta": 38,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Laviana",
+      "dominio": "ayto-laviana.es",
+      "score_anterior": 68,
+      "score_nuevo": 73,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Las Regueras",
+      "dominio": "lasregueras.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Langreo",
+      "dominio": "langreo.as",
+      "score_anterior": 15,
+      "score_nuevo": 52,
+      "delta": 37,
+      "cambios": [
+        "Mejoró la protección del correo electrónico (SPF/DMARC)",
+        "Aparecieron 5 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Illas",
+      "dominio": "ayto-illas.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Illano",
+      "dominio": "illano.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Ibias",
+      "dominio": "ibias.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Grandas de Salime",
+      "dominio": "grandasdesalime.es",
+      "score_anterior": 55,
+      "score_nuevo": 60,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Grado",
+      "dominio": "ayto-grado.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Gozón",
+      "dominio": "ayto-gozon.org",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Gijón",
+      "dominio": "gijon.es",
+      "score_anterior": 37,
+      "score_nuevo": 45,
+      "delta": 8,
+      "cambios": [
+        "Corrigió el certificado SSL en la redirección del dominio de entrada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Degaña",
+      "dominio": "degania.org",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Cudillero",
+      "dominio": "cudillero.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Colunga",
+      "dominio": "colunga.es",
+      "score_anterior": 20,
+      "score_nuevo": 53,
+      "delta": 33,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Coaña",
+      "dominio": "ayuntamientodecoana.com",
+      "score_anterior": 40,
+      "score_nuevo": 35,
+      "delta": -5,
+      "cambios": [
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Castropol",
+      "dominio": "castropol.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Castrillón",
+      "dominio": "ayto-castrillon.es",
+      "score_anterior": 67,
+      "score_nuevo": 67,
+      "delta": 0,
+      "cambios": [
+        "Eliminó 1 rastreador(es) previos al consentimiento"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Caravia",
+      "dominio": "caravia.es",
+      "score_anterior": 55,
+      "score_nuevo": 50,
+      "delta": -5,
+      "cambios": [
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Cangas de Onís",
+      "dominio": "cangasdeonis.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Cabranes",
+      "dominio": "cabranes.es",
+      "score_anterior": 20,
+      "score_nuevo": 53,
+      "delta": 33,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Cabrales",
+      "dominio": "cabrales.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Boal",
+      "dominio": "boal.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Bimenes",
+      "dominio": "bimenes.es",
+      "score_anterior": 48,
+      "score_nuevo": 53,
+      "delta": 5,
+      "cambios": [
+        "Mejoró el estado técnico de la Sede Electrónica"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Belmonte de Miranda",
+      "dominio": "belmontedemiranda.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Amieva",
+      "dominio": "amieva.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Aller",
+      "dominio": "aller.es",
+      "score_anterior": 35,
+      "score_nuevo": 63,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 4 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
+    {
+      "fecha": "2026-12-13",
+      "municipio": "Allande",
+      "dominio": "allande.es",
+      "score_anterior": 25,
+      "score_nuevo": 53,
+      "delta": 28,
+      "cambios": [
+        "Activó la cabecera defensiva CSP",
+        "Activó la cabecera defensiva X-Frame-Options",
+        "Activó la cabecera defensiva X-Content-Type-Options",
+        "Aparecieron 2 nuevo(s) rastreador(es) sin consentimiento",
+        "Restableció un certificado HTTPS válido",
+        "Sede Electrónica localizada y auditada"
+      ]
+    },
     {
       "fecha": "2026-12-13",
       "municipio": "Yernes y Tameza",

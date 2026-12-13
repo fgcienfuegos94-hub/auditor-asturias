@@ -718,6 +718,9 @@ def auditar_ssl_con_redireccion(dominio_entrada, host_final):
             "host_final": host_final
         }
 
+    if (not host_final or host_final == dominio_entrada) and not dominio_entrada.startswith("www.") and dominio_entrada.count(".") == 1:
+        host_final = f"www.{dominio_entrada}"
+
     if host_final and host_final != dominio_entrada:
         ssl_final = auditar_ssl(host_final)
         if ssl_final["valido"]:
@@ -866,6 +869,14 @@ def auditar_pagina_playwright(browser, url, dominio_ref, es_portada=False):
         resp = None
         ultimo_error = None
         for idx_u, url_try in enumerate(candidatas):
+            if idx_u > 0:
+                try:
+                    page.close()
+                except Exception:
+                    pass
+                page = context.new_page()
+                page.on("request", capturar_peticion)
+                page.on("response", capturar_respuesta)
             try:
                 t_ms = 12000 if idx_u == 0 else 18000
                 resp = page.goto(url_try, timeout=t_ms, wait_until="domcontentloaded")
