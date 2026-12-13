@@ -33,6 +33,8 @@ export default function MapaAsturias({ geojson, datos, onSeleccionar }) {
   const porNombre = useMemo(() => {
     const m = {};
     datos.forEach((d) => { m[normalizarNombre(d.municipio)] = d; });
+  if (m.coana) m.cuana = m.coana;
+
     return m;
   }, [datos]);
 
